@@ -1,0 +1,54 @@
+{
+  "name": "STACKZERO Design System Tokens",
+  "version": "1.0.0",
+  "format": "W3C Design Tokens / Figma Variables Ready",
+  "color": {
+    "surface": {
+      "bg-0": { "$value": "#090B0E", "$type": "color", "$description": "Primary obsidian canvas" },
+      "bg-1": { "$value": "#0F1318", "$type": "color", "$description": "Elevated panel & card surface" },
+      "bg-2": { "$value": "#161B23", "$type": "color", "$description": "Interactive input & code well" },
+      "bg-3": { "$value": "#1E2530", "$type": "color", "$description": "Hover & active selection surface" }
+    },
+    "border": {
+      "subtle": { "$value": "#1D2430", "$type": "color" },
+      "default": { "$value": "#273040", "$type": "color" },
+      "strong": { "$value": "#39465C", "$type": "color" },
+      "focus": { "$value": "#F59E0B", "$type": "color" }
+    },
+    "text": {
+      "primary": { "$value": "#F3F5F8", "$type": "color" },
+      "secondary": { "$value": "#A6B0C0", "$type": "color" },
+      "muted": { "$value": "#6C778A", "$type": "color" },
+      "inverse": { "$value": "#090B0E", "$type": "color" }
+    },
+    "accent": {
+      "amber": { "$value": "#F59E0B", "$type": "color", "$description": "Primary CTA & payload bytes" },
+      "amber-hover": { "$value": "#FBBF24", "$type": "color" },
+      "amber-active": { "$value": "#D97706", "$type": "color" },
+      "steel": { "$value": "#38BDF8", "$type": "color", "$description": "Header metadata & protocol accents" },
+      "pass": { "$value": "#22C55E", "$type": "color", "$description": "Verified test pass & valid state" },
+      "error": { "$value": "#EF4444", "$type": "color", "$description": "Error state & destructive action" }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": { "$value": "Inter, system-ui, sans-serif", "$type": "fontFamily" },
+      "mono": { "$value": "JetBrains Mono, monospace", "$type": "fontFamily" }
+    },
+    "scale": {
+      "display": { "size": "54px", "lineHeight": "60px", "weight": 700, "tracking": "-0.03em" },
+      "h2": { "size": "36px", "lineHeight": "44px", "weight": 700, "tracking": "-0.025em" },
+      "h3": { "size": "20px", "lineHeight": "28px", "weight": 600, "tracking": "-0.015em" },
+      "body": { "size": "16px", "lineHeight": "24px", "weight": 400, "tracking": "0em" },
+      "code": { "size": "13px", "lineHeight": "20px", "weight": 500, "tracking": "0em" },
+      "label": { "size": "12px", "lineHeight": "16px", "weight": 600, "tracking": "0.06em" }
+    }
+  },
+  "spacing": {
+    "1": "4px", "2": "8px", "3": "12px", "4": "16px", "5": "20px",
+    "6": "24px", "8": "32px", "10": "40px", "12": "48px", "16": "64px"
+  },
+  "radius": {
+    "xs": "4px", "sm": "6px", "md": "8px", "lg": "12px", "xl": "16px", "pill": "9999px"
+  }
+}
