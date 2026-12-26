@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RxLogix | Unified Drug Safety Platform</title>
+  <meta name="description" content="You discover medicines. We power drug safety. Unified pharmacovigilance platform with 3 core products, 14 connected modules, 8 domains, and PVOne.AI." />
+  <link rel="alternate" hreflang="ja" href="jp.html" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header: Official Logo + 5 Menus + Separate Search & EN/JP + Request a Demo (NAV-01..03, USA-03..04) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-link" aria-label="RxLogix Home">
+        <img src="rxlogix_logo.svg" alt="RxLogix" />
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-item">
+          <button class="nav-btn" aria-expanded="false" onclick="toggleMenu('menu-platform', this)">Platform ▾</button>
+          <div id="menu-platform" class="dropdown-panel" role="region" aria-label="Platform menu">
+            <p class="dropdown-desc">All 14 connected modules grouped by safety task and shared data foundation.</p>
+            <div class="mega-cols">
+              <div class="mega-col">
+                <h4>Manage Cases (4)</h4>
+                <a href="#platform" onclick="selectGroup('case')">PV Case Management</a>
+                <a href="#platform" onclick="selectGroup('case')">PV Triage</a>
+                <a href="#platform" onclick="selectGroup('case')">PV Gateway</a>
+                <a href="#platform" onclick="selectGroup('case')">PV Portal</a>
+              </div>
+              <div class="mega-col">
+                <h4>Prepare Reports (5)</h4>
+                <a href="#platform" onclick="selectGroup('reports')">PV Reports</a>
+                <a href="#platform" onclick="selectGroup('reports')">PV Central</a>
+                <a href="#platform" onclick="selectGroup('reports')">PV Quality</a>
+                <a href="#platform" onclick="selectGroup('reports')">PV Publisher</a>
+                <a href="#platform" onclick="selectGroup('reports')">PV Agreements</a>
+              </div>
+              <div class="mega-col">
+                <h4>Detect Signals (4) &amp; Shared Data (1)</h4>
+                <a href="#platform" onclick="selectGroup('signal')">PV Signal</a>
+                <a href="#platform" onclick="selectGroup('signal')">PV Risk Manager</a>
+                <a href="#platform" onclick="selectGroup('signal')">PV Analytics</a>
+                <a href="#platform" onclick="selectGroup('signal')">PV Clinical</a>
+                <a href="#platform" onclick="selectGroup('data')" style="color:#E96D28;font-weight:700;">PV DataHub (Shared)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <a class="nav-btn" href="#solutions">Solutions</a>
+        <a class="nav-btn" href="#pvone-ai">PVOne.AI</a>
+        <a class="nav-btn" href="#interact">Interact</a>
+        <a class="nav-btn" href="#trust">Company</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" onclick="openModal('search-modal')" aria-label="Open Site Search">🔍 Search</button>
+        <a class="icon-btn" href="jp.html" lang="ja" aria-label="Switch to Japanese">日本語</a>
+        <a class="btn-primary" href="#request-demo">Request a Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero (HOM-01..02) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Unified Pharmacovigilance &amp; Safety Platform</span>
+          <h1>You discover medicines. We power drug safety.</h1>
+          <p class="hero-lead">One unified platform for case management, global reporting, signal detection, and transparent human-in-the-loop AI.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary" href="#platform">Explore the Platform</a>
+            <button class="btn-secondary" onclick="openModal('film-modal')">▶ Watch Film (90s)</button>
+          </div>
+        </div>
+        <div class="film-card">
+          <img src="./assets/brand_film_still.png" alt="Pharmaceutical safety scientists reviewing unified clinical data in sunlit studio" />
+          <div class="film-overlay">
+            <button class="play-pill" onclick="openModal('film-modal')">
+              <span class="play-dot">▶</span>
+              Watch Brand Film · 1:30 · CC &amp; Transcript
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Platform Equation (HOM-03, USA-02) -->
+    <section class="equation-band" aria-label="Platform Equation">
+      <div class="container equation-grid">
+        <a class="eq-card" href="#core-products"><span class="eq-num">3</span><div><span class="eq-label">Core Products</span><span class="eq-sub">Cases · Reports · Signals</span></div></a>
+        <a class="eq-card" href="#platform" onclick="filterModules('all')"><span class="eq-num">14</span><div><span class="eq-label">Connected Modules</span><span class="eq-sub">Including PV DataHub</span></div></a>
+        <a class="eq-card" href="#solutions"><span class="eq-num">8</span><div><span class="eq-label">Domains</span><span class="eq-sub">Human to Medical Affairs</span></div></a>
+        <a class="eq-card" href="#pvone-ai"><span class="eq-num">1</span><div><span class="eq-label">Intelligence Layer</span><span class="eq-sub">PVOne.AI Governance</span></div></a>
+      </div>
+    </section>
+
+    <!-- 3 Core Products: Task Above Name (HOM-04, USA-01) -->
+    <section id="core-products" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Start with your safety task</h2>
+            <p>Jump straight to the product built for your workflow — zero menus required.</p>
+          </div>
+          <a class="btn-secondary" href="#platform">Explore the Platform →</a>
+        </div>
+        <div class="core-grid">
+          <a class="core-card" href="#platform" onclick="filterModules('case')">
+            <span class="task-tag">Manage cases</span>
+            <h3>PV Case Management</h3>
+            <p>Intake, triage, follow-up, and E2B(R3) exchange from receipt to reviewed case.</p>
+            <span class="card-link">Open PV Case Management →</span>
+          </a>
+          <a class="core-card" href="#platform" onclick="filterModules('reports')">
+            <span class="task-tag">Prepare reports</span>
+            <h3>PV Reports</h3>
+            <p>Aggregate periodic submissions, ad hoc queries, compliance oversight, and publishing.</p>
+            <span class="card-link">Open PV Reports →</span>
+          </a>
+          <a class="core-card" href="#platform" onclick="filterModules('signal')">
+            <span class="task-tag">Detect signals</span>
+            <h3>PV Signal</h3>
+            <p>Early signal detection, scientific analytics, risk mitigation, and clinical safety review.</p>
+            <span class="card-link">Open PV Signal →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 14-Module Explorer (PLA-01..05, MOD-01..14) -->
+    <section id="platform" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>14 Connected Modules on One Data Foundation</h2>
+            <p>Filter by safety workflow. PV DataHub unifies every module; PVOne.AI powers all three groups.</p>
+          </div>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Module Groups">
+          <button class="filter-pill active" data-group="all" onclick="filterModules('all')">All Modules (14)</button>
+          <button class="filter-pill" data-group="case" onclick="filterModules('case')">PV Case Management (4)</button>
+          <button class="filter-pill" data-group="reports" onclick="filterModules('reports')">PV Reports (5)</button>
+          <button class="filter-pill" data-group="signal" onclick="filterModules('signal')">PV Signal (4)</button>
+          <button class="filter-pill" data-group="data" onclick="filterModules('data')">Shared Data (1)</button>
+        </div>
+        <div id="module-grid" class="module-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8 Safety & Medical Domains (HOM-05, SOL-01..02, DOM-01..08) -->
+    <section id="solutions" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Solutions Across 8 Safety &amp; Medical Domains</h2>
+            <p>Select your domain to see a reviewed real-world use case and recommended starting module.</p>
+          </div>
+        </div>
+        <div class="domain-grid">
+          <div class="domain-card"><strong>Human Health</strong><span>Suspected adverse event &amp; follow-up</span><span class="domain-rec">Recommended: PV Case Management</span></div>
+          <div class="domain-card"><strong>Animal Health</strong><span>Veterinary species &amp; reaction tracking</span><span class="domain-rec">Recommended: PV Case Management</span></div>
+          <div class="domain-card"><strong>Medical Devices</strong><span>Device model incident intake &amp; triage</span><span class="domain-rec">Recommended: PV Triage</span></div>
+          <div class="domain-card"><strong>Cosmetovigilance</strong><span>Product &amp; skin reaction surveillance</span><span class="domain-rec">Recommended: PV Signal</span></div>
+          <div class="domain-card"><strong>Product Safety &amp; Complaints</strong><span>Quality defect &amp; safety escalation</span><span class="domain-rec">Recommended: PV Quality</span></div>
+          <div class="domain-card"><strong>Medical Affairs</strong><span>Evidence queries &amp; scientific analysis</span><span class="domain-rec">Recommended: PV Analytics</span></div>
+          <div class="domain-card"><strong>Medical Inquiries</strong><span>Information request &amp; safety check</span><span class="domain-rec">Recommended: PV Portal</span></div>
+          <div class="domain-card"><strong>Medication Errors</strong><span>Intended vs. reported dose tracking</span><span class="domain-rec">Recommended: PV Reports</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PVOne.AI & Frictionless Recording Theater (HOM-06, PVO-01..03, RES-03, USA-11) -->
+    <section id="pvone-ai" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>PVOne.AI Governance &amp; Instant Product Recordings</h2>
+            <p>Clear separation between AI suggestions and human reviewer decisions — plus un-gated webinar replays.</p>
+          </div>
+        </div>
+        <div class="ai-split">
+          <div class="panel">
+            <span class="badge-ai">AI Suggestion · PVOne-v4.2</span>
+            <h3 style="margin:12px 0 8px;">Auditable Human-in-the-Loop Decision History</h3>
+            <div class="audit-row"><span>Synthetic Input</span><strong>Serious rash after Day 4 dose</strong></div>
+            <div class="audit-row"><span>AI Suggested MedDRA PT</span><strong>Dermatitis exfoliative (96.4%)</strong></div>
+            <div class="audit-row"><span>Reviewer Action <span class="badge-human">Verified</span></span><strong>Confirmed &amp; escalated to Signal</strong></div>
+            <div class="audit-row" style="border:none;"><span>Audit Trail ID</span><strong>AUD-2026-04918 · Logged</strong></div>
+          </div>
+          <div id="interact" class="panel">
+            <span class="task-tag">Interact · Recording Replay (No Gate)</span>
+            <h3 style="margin:8px 0 12px;">Signal Detection in Practice — 90s Overview</h3>
+            <img src="./assets/webinar_speaker_still.png" alt="Chief Medical Safety Officer presenting Signal Detection webinar" style="width:100%;height:190px;object-fit:cover;border-radius:10px;margin-bottom:14px;" />
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="btn-primary" onclick="openModal('film-modal')">▶ Watch Recording</button>
+              <button class="btn-secondary" onclick="document.getElementById('transcript-box').hidden = !document.getElementById('transcript-box').hidden">CC / Transcript</button>
+            </div>
+            <p id="transcript-box" hidden style="margin-top:12px;font-size:13px;color:var(--slate-600);">
+              <strong>Transcript (00:00–01:30):</strong> Welcome to RxLogix PV Signal. In under 90 seconds, see how PVOne.AI flags disproportionate safety signals from FAERS, EVDAS, and clinical trial data while preserving full reviewer sign-off.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Request a Demo (DEM-01..04, USA-10, UTI-04) -->
+    <section id="request-demo" class="section">
+      <div class="container demo-wrap">
+        <div>
+          <span class="eyebrow">2-Step Contextual Booking</span>
+          <h2 style="font-size:34px;font-weight:800;margin-bottom:12px;">Request a tailored demo</h2>
+          <p style="color:var(--slate-600);margin-bottom:20px;">Pre-populated with your selected module. Routed directly to your regional RxLogix specialist (US, EMEA, India, or Japan).</p>
+          <div class="safety-notice" id="trust">
+            <strong>Reporting an adverse event or patient safety concern?</strong><br/>
+            Please use our dedicated <a href="#safety" style="color:var(--orange-600);text-decoration:underline;font-weight:700;">Safety Reporting Handoff</a>. Do not enter clinical or patient data in marketing forms.
+          </div>
+        </div>
+        <div class="panel">
+          <form id="demo-form" novalidate onsubmit="submitDemo(event)">
+            <div class="form-grid">
+              <div class="field"><label for="d-name">Full name *</label><input id="d-name" autocomplete="name" required /><span class="error-msg" id="err-name"></span></div>
+              <div class="field"><label for="d-email">Work email *</label><input id="d-email" type="email" autocomplete="email" required /><span class="error-msg" id="err-email"></span></div>
+              <div class="field"><label for="d-org">Organization *</label><input id="d-org" autocomplete="organization" required /><span class="error-msg" id="err-org"></span></div>
+              <div class="field"><label for="d-country">Country *</label>
+                <select id="d-country" required>
+                  <option value="United States">United States</option>
+                  <option value="Japan">Japan (Japan Team)</option>
+                  <option value="India">India</option>
+                  <option value="United Kingdom">United Kingdom</option>
+                  <option value="Germany">Germany</option>
+                </select>
+              </div>
+              <div class="field full"><label for="d-product">Product interest</label>
+                <select id="d-product">
+                  <option value="PV Case Management">PV Case Management</option>
+                  <option value="PV Reports">PV Reports</option>
+                  <option value="PV Signal">PV Signal</option>
+                  <option value="PV DataHub">PV DataHub</option>
+                  <option value="PVOne.AI">PVOne.AI</option>
+                </select>
+              </div>
+              <div class="field full" style="flex-direction:row;align-items:center;gap:10px;">
+                <input id="d-consent" type="checkbox" style="width:18px;height:18px;min-height:18px;" />
+                <label for="d-consent" style="font-weight:500;font-size:13px;">Optional: Send me occasional RxLogix product updates and webinar invitations.</label>
+              </div>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;margin-top:16px;">Request a Demo</button>
+          </form>
+          <div id="demo-receipt" class="receipt-box" role="status">
+            <h3>Demo request confirmed</h3>
+            <p id="receipt-text" style="margin-top:8px;font-size:14px;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><h4>RxLogix Corporation</h4><p>Unified pharmacovigilance software and AI governance for global life sciences and regulatory agencies.</p></div>
+        <div><h4>Platform</h4><a href="#platform">14 Connected Modules</a><a href="#pvone-ai">PVOne.AI</a><a href="#solutions">8 Domains</a></div>
+        <div><h4>Company &amp; Trust</h4><a href="#trust">Trust Center (SOC 2 / ISO 27001)</a><a href="#trust">Careers</a><a href="#request-demo">Contact</a></div>
+        <div><h4>Compliance</h4><a href="#privacy">Privacy Notice</a><a href="#cookies">Cookie Choices</a><a href="#safety">Safety Reporting</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RxLogix. All rights reserved.</span>
+        <span>EN | <a href="jp.html" style="display:inline;color:#F26B21;">日本語 (/ja/)</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Smart Search Modal (UTI-01, USA-08) -->
+  <div id="search-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Site Search">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3>Search RxLogix</h3>
+        <button class="icon-btn" onclick="closeModals()">✕ Close</button>
+      </div>
+      <input id="search-input" class="search-input" placeholder="Try 'PVR', 'PVCM', 'aggregate reporting', or 'PV Reprots'..." oninput="runSearch(this.value)" />
+      <div id="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Brand Film Modal (HOM-02) -->
+  <div id="film-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Brand Film">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3>RxLogix Brand Film (1:30)</h3>
+        <button class="icon-btn" onclick="closeModals()">✕ Close</button>
+      </div>
+      <img src="./assets/brand_film_still.png" alt="Brand film frame" style="width:100%;border-radius:12px;margin-bottom:12px;" />
+      <p style="font-size:13px;color:var(--slate-600);"><strong>Captions &amp; Transcript Ready:</strong> Audio never starts automatically. Press Escape at any time to close and restore focus.</p>
+    </div>
+  </div>
+
+  <script>
+    const MODULES = [
+      { name: "PV Case Management", group: "case", groupLabel: "PV Case Management", desc: "End-to-end case receipt, follow-up, and medical review." },
+      { name: "PV Triage", group: "case", groupLabel: "PV Case Management", desc: "Automated intake prioritization with transparent rationale." },
+      { name: "PV Gateway", group: "case", groupLabel: "PV Case Management", desc: "ICH E2B(R3) electronic safety exchange & ACK tracking." },
+      { name: "PV Portal", group: "case", groupLabel: "PV Case Management", desc: "Structured follow-up collection returning directly to review." },
+      { name: "PV Reports", group: "reports", groupLabel: "PV Reports", desc: "Periodic aggregate PBRER/DSUR & instant ad hoc queries." },
+      { name: "PV Central", group: "reports", groupLabel: "PV Reports", desc: "Real-time global compliance oversight & workload SLAs." },
+      { name: "PV Quality", group: "reports", groupLabel: "PV Reports", desc: "Deviation tracing from initial finding to CAPA resolution." },
+      { name: "PV Publisher", group: "reports", groupLabel: "PV Reports", desc: "Automated report authoring, table linkage & submission." },
+      { name: "PV Agreements", group: "reports", groupLabel: "PV Reports", desc: "Partner SDEA obligations, due dates & accountability." },
+      { name: "PV Signal", group: "signal", groupLabel: "PV Signal", desc: "Alert detection, supporting case review & disposition." },
+      { name: "PV Risk Manager", group: "signal", groupLabel: "PV Signal", desc: "RMP risk mitigation actions & follow-up effectiveness." },
+      { name: "PV Analytics", group: "signal", groupLabel: "PV Signal", desc: "Scientific population comparisons & safety trend charts." },
+      { name: "PV Clinical", group: "signal", groupLabel: "PV Signal", desc: "Clinical trial safety review across study cohorts." },
+      { name: "PV DataHub", group: "data", groupLabel: "Shared Data Foundation", desc: "Single validated safety warehouse powering all modules." }
+    ];
+
+    function filterModules(group) {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b.dataset.group === group));
+      const list = group === 'all' ? MODULES : MODULES.filter(m => m.group === group);
+      document.getElementById('module-grid').innerHTML = list.map(m => `
+        <article class="mod-card">
+          <span class="mod-group">${m.groupLabel}</span>
+          <h4>${m.name}</h4>
+          <p>${m.desc}</p>
+          <div class="mod-actions">
+            <a href="#pvone-ai">90s Overview →</a>
+            <button class="mod-demo-btn" onclick="requestModuleDemo('${m.name}')">Demo →</button>
+          </div>
+        </article>`).join('');
+    }
+    function selectGroup(g) { closeMenus(); filterModules(g); }
+    function requestModuleDemo(name) {
+      const sel = document.getElementById('d-product');
+      if (![...sel.options].some(o => o.value === name)) {
+        const opt = new Option(name, name); sel.add(opt);
+      }
+      sel.value = name;
+      document.getElementById('request-demo').scrollIntoView({ behavior: 'smooth' });
+    }
+    function toggleMenu(id, btn) {
+      const panel = document.getElementById(id);
+      const open = !panel.classList.contains('open');
+      closeMenus();
+      if (open) { panel.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+    }
+    function closeMenus() {
+      document.querySelectorAll('.dropdown-panel').forEach(p => p.classList.remove('open'));
+      document.querySelectorAll('.nav-btn[aria-expanded]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); if (id === 'search-modal') document.getElementById('search-input').focus(); }
+    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModals(); closeMenus(); } });
+
+    function runSearch(q) {
+      const box = document.getElementById('search-results');
+      const v = q.trim().toLowerCase();
+      if (!v) { box.innerHTML = '<p style="font-size:13px;color:#64748B;">Popular: PVR · PVCM · aggregate reporting · PV Signal · Japanese</p>'; return; }
+      let html = '';
+      if (v.includes('reprot')) html += '<p style="font-size:13px;color:#D85314;margin-bottom:8px;">Did you mean: <strong>PV Reports</strong>?</p>';
+      const aliasMap = { pvr: 'PV Reports', 'aggregate reporting': 'PV Reports', pvcm: 'PV Case Management', 'pv reprots': 'PV Reports' };
+      const mapped = aliasMap[v];
+      const matches = MODULES.filter(m => m.name.toLowerCase().includes(v) || m.desc.toLowerCase().includes(v) || (mapped && m.name === mapped));
+      html += matches.length ? matches.slice(0, 4).map(m => `<a class="search-result" href="#platform" onclick="closeModals()"><strong>${m.name}</strong><div style="font-size:12px;color:#64748B;">${m.desc}</div></a>`).join('')
+        : '<p style="font-size:13px;">No exact match. Explore <a href="#platform" onclick="closeModals()" style="color:#E96D28;font-weight:700;">All 14 Modules</a> or <a href="#request-demo" onclick="closeModals()" style="color:#E96D28;font-weight:700;">Contact us</a>.</p>';
+      box.innerHTML = html;
+    }
+
+    function submitDemo(e) {
+      e.preventDefault();
+      const name = document.getElementById('d-name'), email = document.getElementById('d-email'), org = document.getElementById('d-org');
+      let bad = null;
+      document.getElementById('err-name').textContent = name.value.trim() ? '' : 'Enter your full name.';
+      if (!name.value.trim() && !bad) bad = name;
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+      document.getElementById('err-email').textContent = emailOk ? '' : 'Enter a valid work email.';
+      if (!emailOk && !bad) bad = email;
+      document.getElementById('err-org').textContent = org.value.trim() ? '' : 'Enter your organization.';
+      if (!org.value.trim() && !bad) bad = org;
+      if (bad) { bad.focus(); return; }
+      const ref = 'RXL-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('demo-form').style.display = 'none';
+      document.getElementById('receipt-text').textContent = `Reference ${ref} saved for ${document.getElementById('d-product').value} (${document.getElementById('d-country').value}). Our regional specialist will contact you within 1 business day.`;
+      document.getElementById('demo-receipt').classList.add('show');
+    }
+    filterModules('all');
+    runSearch('');
+  </script>
+</body>
+</html>

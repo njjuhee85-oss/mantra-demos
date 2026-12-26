@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 44" width="212" height="44" role="img" aria-label="RxLogix">
+  <defs>
+    <linearGradient id="rxOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F26B21"/>
+      <stop offset="100%" stop-color="#DE5013"/>
+    </linearGradient>
+    <linearGradient id="rxBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5B9ED4"/>
+      <stop offset="100%" stop-color="#2E75B6"/>
+    </linearGradient>
+  </defs>
+  <!-- Precision geometric emblem: interconnected Rx safety nodes / unified data prism -->
+  <g transform="translate(2, 4)">
+    <!-- Outer architectural rounded square frame -->
+    <rect x="0" y="0" width="36" height="36" rx="9" fill="#172E48"/>
+    <!-- Unified data/safety geometric nodes -->
+    <path d="M9.5 11.5 H19.2 C22.5 11.5 24.7 13.5 24.7 16.5 C24.7 19.1 23.0 20.9 20.4 21.4 L26.2 28.0 H21.6 L16.4 21.7 H13.4 V28.0 H9.5 V11.5 Z M13.4 14.8 V18.6 H18.7 C20.1 18.6 20.9 17.8 20.9 16.7 C20.9 15.5 20.1 14.8 18.7 14.8 H13.4 Z" fill="#FFFFFF"/>
+    <!-- Signature RxLogix orange signal spark node -->
+    <circle cx="26.5" cy="11.2" r="4.1" fill="url(#rxOrange)"/>
+    <!-- Subtle tech-blue connected data dot -->
+    <circle cx="26.5" cy="24.8" r="2.3" fill="url(#rxBlue)"/>
+  </g>
+  <!-- Crisp corporate wordmark -->
+  <text x="48" y="30.5" font-family="'Segoe UI', 'Inter', Arial, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.6" fill="#E96D28">Rx</text>
+  <text x="80" y="30.5" font-family="'Segoe UI', 'Inter', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.5" fill="#172E48">Logix</text>
+</svg>
