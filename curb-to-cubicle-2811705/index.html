@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curb-to-Cubicle™ — Executive Commercial & Medical-Grade Facility Care Presentation</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    /* Isometric 5-Zone Architectural SVG Highlight Transitions */
+    .iso-zone {
+      cursor: pointer;
+      transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+      opacity: 0.72;
+    }
+    .iso-zone:hover {
+      opacity: 0.94;
+    }
+    .iso-zone.active-zone {
+      opacity: 1;
+      filter: drop-shadow(0 0 12px rgba(20, 184, 166, 0.55));
+    }
+    .iso-card {
+      background: linear-gradient(145deg, #0A192F 0%, #112240 100%);
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(200, 155, 60, 0.30);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .iso-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.10);
+      font-size: 11.5px;
+      color: rgba(248,250,252,0.75);
+    }
+    .iso-mini-photo {
+      width: 100%;
+      height: 148px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: center 68%;
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="deck-shell">
+    <!-- TOP EXECUTIVE NAVIGATION BAR -->
+    <header class="deck-topbar">
+      <a class="brand-lockup" href="#slide-1" onclick="goToSlide(1); return false;">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="8" fill="#112240" stroke="#C89B3C" stroke-width="1.5"/>
+          <path d="M8 25L18 10L28 25" stroke="#14B8A6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12.5 25L18 16.5L23.5 25" stroke="#E2B857" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="7" y1="27.5" x2="29" y2="27.5" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title">CURB TO CUBICLE</div>
+          <div class="brand-sub">Medical-Grade Facility Care</div>
+        </div>
+      </a>
+
+      <nav class="slide-pills" id="slidePills" aria-label="Presentation slides">
+        <button class="slide-pill active" data-slide="1" title="Executive Cover">01</button>
+        <button class="slide-pill" data-slide="2" title="Multi-Vendor Problem">02</button>
+        <button class="slide-pill" data-slide="3" title="5-Zone Property Explorer">03</button>
+        <button class="slide-pill" data-slide="4" title="Medical-Grade Standards">04</button>
+        <button class="slide-pill" data-slide="5" title="Full-Time Branded Workforce">05</button>
+        <button class="slide-pill" data-slide="6" title="Same-Hour Rapid Response">06</button>
+        <button class="slide-pill" data-slide="7" title="100% In-House Specialties">07</button>
+        <button class="slide-pill" data-slide="8" title="Fixed-Cost Per-Sq-Ft ROI">08</button>
+        <button class="slide-pill" data-slide="9" title="30-Day Transition Plan">09</button>
+        <button class="slide-pill" data-slide="10" title="Executive Walk-Through">10</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn-talktrack" id="talkTrackToggle" type="button" onclick="toggleTalkTrack()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Rep Talk-Track</span>
+        </button>
+        <div class="nav-arrows">
+          <button class="btn-nav" id="btnPrev" type="button" onclick="prevSlide()" aria-label="Previous slide">&#8592;</button>
+          <button class="btn-nav" id="btnNext" type="button" onclick="nextSlide()" aria-label="Next slide">&#8594;</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- PRESENTATION STAGE -->
+    <main class="deck-stage">
+
+      <!-- ==================== SLIDE 01: EXECUTIVE COVER ==================== -->
+      <section class="slide slide-dark cover-slide active" data-slide="1">
+        <div class="cover-bg" style="background-image:url('./assets/hero_lobby.jpg');"></div>
+        <div class="cover-scrim"></div>
+        <div class="slide-inner">
+          <div class="cover-grid">
+            <div>
+              <div class="cover-badge-row">
+                <span class="pill-gold">Executive Commercial Real Estate Briefing</span>
+                <span class="pill-teal">100% In-House &middot; Zero Sub-Contracting</span>
+              </div>
+              <h1 class="slide-h1">
+                All Things Cleaning.<br/>
+                <span class="gold-accent">From the Curb to the Cubicle.</span>
+              </h1>
+              <p class="slide-lead">
+                One accountable, medical-grade facility partner for property owners, facility managers, project managers, and building engineers &mdash; uniting daily janitorial, high-rise glass, stone care, pressure washing, and same-hour emergency response under one fixed per-sq-ft rate.
+              </p>
+              <div class="cover-cta-row">
+                <button class="btn-primary" type="button" onclick="goToSlide(3)">Explore the 5-Zone Property Standard &#8594;</button>
+                <button class="btn-ghost" type="button" onclick="goToSlide(8)">Launch Per-Sq-Ft ROI Calculator</button>
+              </div>
+            </div>
+
+            <div class="cover-photo-frame">
+              <img src="./assets/hero_lobby.jpg" alt="Sunlit Class-A commercial lobby with honed stone floors and crystal glass"/>
+              <div class="cover-photo-caption">
+                <div>
+                  <div style="font-size:13px;font-weight:700;color:#FFFFFF;">Class-A Impression Standard</div>
+                  <div style="font-size:11.5px;color:rgba(248,250,252,0.68);">Curb Appeal &rarr; Clinical Air &rarr; Spotless Workspaces</div>
+                </div>
+                <span style="font-size:11px;font-weight:800;color:#5EEAD4;letter-spacing:0.1em;">VERIFIED SLA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-kpi-strip">
+            <div class="kpi-glass">
+              <div class="kpi-val">100% In-House</div>
+              <div class="kpi-lbl">Zero sub-contractors &mdash; windows, stone, carpet &amp; pressure washing</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val">Medical-Grade</div>
+              <div class="kpi-lbl">Hospital &amp; surgical center protocols trained to every associate</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val">30+ Hrs / Week</div>
+              <div class="kpi-lbl">Full-time career workforce in crisp branded uniforms &amp; badges</div>
+            </div>
+            <div class="kpi-glass">
+              <div class="kpi-val">Same-Hour</div>
+              <div class="kpi-lbl">24/7 rapid emergency response &mdash; floods, spills &amp; biohazards</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 02: MULTI-VENDOR PROBLEM ==================== -->
+      <section class="slide slide-light" data-slide="2">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><span class="eyebrow-bar"></span>02 &middot; The Asset Management Reality</div>
+          <h2 class="slide-h2">Why Fragmented Cleaning Vendors Quietly Erode Asset Value</h2>
+          <p class="slide-lead">
+            Most commercial buildings juggle 5 to 6 separate cleaning contractors. The result is hidden subcontractor markups, inconsistent accountability, and building engineers wasting hours chasing callbacks.
+          </p>
+
+          <div class="two-col-compare">
+            <div class="compare-card compare-legacy">
+              <span class="compare-tag">Traditional Multi-Vendor Model</span>
+              <div class="compare-title">6 Disconnected Vendors. Zero Ownership.</div>
+              <ul class="check-list">
+                <li><span class="icon-x">&times;</span><span><strong>Fragmented Billing &amp; Markups:</strong> Basic janitorial plus separate subs for windows, pressure washing, carpet extraction, and stone restoration &mdash; adding 20&ndash;35% markup.</span></li>
+                <li><span class="icon-x">&times;</span><span><strong>Disposable Part-Time Labor:</strong> High-turnover 10-hour/week night crews with minimal training, inconsistent uniforms, and constant security badge churn.</span></li>
+                <li><span class="icon-x">&times;</span><span><strong>48-Hour Emergency Delays:</strong> Pipe burst or biohazard spill requires sourcing an outside remediation vendor at premium emergency rates.</span></li>
+                <li><span class="icon-x">&times;</span><span><strong>Residue &amp; Surface Degradation:</strong> Sticky carpet soap residue causes rapid re-soiling; improper chemicals dull natural travertine, terrazzo, and vinyl.</span></li>
+              </ul>
+            </div>
+
+            <div class="compare-card compare-unified">
+              <span class="compare-tag">The Curb-to-Cubicle Unified Model</span>
+              <div class="compare-title">One Partner. One Fixed Per-Sq-Ft Rate.</div>
+              <ul class="check-list">
+                <li><span class="icon-ok">&#10003;</span><span><strong>Single-Source Accountability:</strong> One dedicated account lead owns every square inch from parking lot curb to executive suite &mdash; zero finger-pointing.</span></li>
+                <li><span class="icon-ok">&#10003;</span><span><strong>Medical-Grade Consistency:</strong> Every associate is trained to hospital &amp; surgical-suite disinfection protocols, elevating commercial buildings effortlessly.</span></li>
+                <li><span class="icon-ok">&#10003;</span><span><strong>Same-Day / Same-Hour Dispatch:</strong> In-house emergency teams respond rapidly to floods, bloodborne pathogens, and tenant spills without markup surprises.</span></li>
+                <li><span class="icon-ok">&#10003;</span><span><strong>Fixed-Cost Predictability:</strong> All-inclusive fixed cost per sq ft at or slightly above basic janitorial alone &mdash; eliminating sub-contractor margins.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="audience-ribbon">
+            <div class="aud-item">
+              <strong>Property Owners</strong>
+              <span>Protects NOI, extends stone/carpet lifecycle &amp; accelerates lease tours.</span>
+            </div>
+            <div class="aud-item">
+              <strong>Property Managers</strong>
+              <span>Replaces 6 invoices &amp; vendor headaches with 1 fixed contract.</span>
+            </div>
+            <div class="aud-item">
+              <strong>Facility Managers</strong>
+              <span>Hospital-grade hygiene KPIs &amp; bilingual uniformed day porters.</span>
+            </div>
+            <div class="aud-item">
+              <strong>Building Engineers</strong>
+              <span>Same-hour flood &amp; spill response with zero height or glass limits.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 03: INTERACTIVE 5-ZONE EXPLORER ==================== -->
+      <section class="slide slide-light" data-slide="3">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><span class="eyebrow-bar"></span>03 &middot; Interactive Property Journey</div>
+          <h2 class="slide-h2">The 5-Zone <span class="teal-accent">Curb-to-Cubicle</span> Impression Standard</h2>
+          <p class="slide-lead">
+            Tenants and leasing prospects form their opinion of your asset before they ever reach the elevator. Click any zone below to inspect how our in-house teams maintain every touchpoint seamlessly.
+          </p>
+
+          <div class="zone-stepper" id="zoneStepper">
+            <button class="zone-tab active" data-zone="0" onclick="selectZone(0)">
+              <div class="zone-num">ZONE 01</div>
+              <div class="zone-name">Curb, Lots &amp; Lawns</div>
+            </button>
+            <button class="zone-tab" data-zone="1" onclick="selectZone(1)">
+              <div class="zone-num">ZONE 02</div>
+              <div class="zone-name">Sidewalks, Docks &amp; Entry</div>
+            </button>
+            <button class="zone-tab" data-zone="2" onclick="selectZone(2)">
+              <div class="zone-num">ZONE 03</div>
+              <div class="zone-name">High-Rise Glass Facade</div>
+            </button>
+            <button class="zone-tab" data-zone="3" onclick="selectZone(3)">
+              <div class="zone-num">ZONE 04</div>
+              <div class="zone-name">Hospital-Grade Lobby</div>
+            </button>
+            <button class="zone-tab" data-zone="4" onclick="selectZone(4)">
+              <div class="zone-num">ZONE 05</div>
+              <div class="zone-name">Offices, Cubicles &amp; Restrooms</div>
+            </button>
+          </div>
+
+          <div class="zone-stage">
+            <!-- LEFT: ISOMETRIC ARCHITECTURAL CUTAWAY SVG -->
+            <div class="iso-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#E2B857;text-transform:uppercase;">Interactive Architectural Cutaway</span>
+                <span id="isoActiveTag" style="font-size:11px;font-weight:700;color:#5EEAD4;">ZONE 01 ACTIVE</span>
+              </div>
+
+              <svg viewBox="0 0 560 270" width="100%" height="236" role="img" aria-label="Isometric 5-Zone Curb to Cubicle Architectural Diagram">
+                <defs>
+                  <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#0D9488" stop-opacity="0.25"/>
+                  </linearGradient>
+                  <linearGradient id="lobbyGlow" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.55"/>
+                    <stop offset="100%" stop-color="#C89B3C" stop-opacity="0.18"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Ground grid lines -->
+                <line x1="20" y1="245" x2="540" y2="245" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+
+                <!-- ZONE 01: CURB, PARKING LOT & LAWN -->
+                <g class="iso-zone active-zone" data-iso="0" onclick="selectZone(0)">
+                  <polygon points="22,238 118,238 145,198 48,198" fill="#1E293B" stroke="#64748B" stroke-width="1.4"/>
+                  <polygon points="48,198 145,198 158,180 62,180" fill="#0F766E" fill-opacity="0.45" stroke="#14B8A6" stroke-width="1.4"/>
+                  <line x1="56" y1="226" x2="80" y2="226" stroke="#E2B857" stroke-width="2" stroke-dasharray="5 4"/>
+                  <line x1="90" y1="214" x2="114" y2="214" stroke="#E2B857" stroke-width="2" stroke-dasharray="5 4"/>
+                  <circle cx="88" cy="186" r="10" fill="#14B8A6" fill-opacity="0.65"/>
+                  <circle cx="122" cy="188" r="8" fill="#0D9488" fill-opacity="0.75"/>
+                  <text x="42" y="258" fill="#E2B857" font-size="11" font-weight="700">01 CURB &amp; LOT</text>
+                </g>
+
+                <!-- ZONE 02: BRIGHT WHITE SIDEWALK, ENTRYWAY & LOADING DOCK -->
+                <g class="iso-zone" data-iso="1" onclick="selectZone(1)">
+                  <polygon points="122,238 228,238 250,192 148,192" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.6"/>
+                  <line x1="158" y1="238" x2="178" y2="192" stroke="#94A3B8" stroke-width="1"/>
+                  <line x1="194" y1="238" x2="214" y2="192" stroke="#94A3B8" stroke-width="1"/>
+                  <!-- Entry Canopy -->
+                  <polygon points="196,154 268,154 278,140 208,140" fill="#C89B3C" fill-opacity="0.88" stroke="#FDE68A" stroke-width="1.2"/>
+                  <rect x="206" y="154" width="52" height="38" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>
+                  <line x1="232" y1="154" x2="232" y2="192" stroke="#E2E8F0" stroke-width="1.5"/>
+                  <text x="140" y="258" fill="#FFFFFF" font-size="11" font-weight="700">02 SIDEWALK</text>
+                </g>
+
+                <!-- ZONE 03: HIGH-RISE CURTAIN-WALL GLASS FACADE -->
+                <g class="iso-zone" data-iso="2" onclick="selectZone(2)">
+                  <rect x="252" y="26" width="124" height="190" rx="4" fill="url(#glassGrad)" stroke="#38BDF8" stroke-width="1.8"/>
+                  <!-- Mullions -->
+                  <line x1="283" y1="26" x2="283" y2="216" stroke="rgba(255,255,255,0.45)" stroke-width="1.1"/>
+                  <line x1="314" y1="26" x2="314" y2="216" stroke="rgba(255,255,255,0.45)" stroke-width="1.1"/>
+                  <line x1="345" y1="26" x2="345" y2="216" stroke="rgba(255,255,255,0.45)" stroke-width="1.1"/>
+                  <line x1="252" y1="64" x2="376" y2="64" stroke="rgba(255,255,255,0.4)" stroke-width="1.1"/>
+                  <line x1="252" y1="102" x2="376" y2="102" stroke="rgba(255,255,255,0.4)" stroke-width="1.1"/>
+                  <line x1="252" y1="140" x2="376" y2="140" stroke="rgba(255,255,255,0.4)" stroke-width="1.1"/>
+                  <line x1="252" y1="178" x2="376" y2="178" stroke="rgba(255,255,255,0.4)" stroke-width="1.1"/>
+                  <!-- Diagonal clean shine -->
+                  <polygon points="262,36 286,36 262,84" fill="#FFFFFF" fill-opacity="0.24"/>
+                  <text x="272" y="18" fill="#5EEAD4" font-size="11" font-weight="700">03 HIGH-RISE GLASS</text>
+                </g>
+
+                <!-- ZONE 04: HOSPITAL-GRADE LOBBY (GROUND FLOOR CUTAWAY) -->
+                <g class="iso-zone" data-iso="3" onclick="selectZone(3)">
+                  <rect x="376" y="140" width="160" height="76" fill="url(#lobbyGlow)" stroke="#E2B857" stroke-width="1.6"/>
+                  <!-- Reception Desk -->
+                  <rect x="406" y="182" width="66" height="22" rx="3" fill="#0A192F" stroke="#E2B857" stroke-width="1.4"/>
+                  <!-- Air purity waves -->
+                  <path d="M488 164 Q500 156 512 164 T530 164" stroke="#5EEAD4" stroke-width="2" fill="none"/>
+                  <path d="M488 176 Q500 168 512 176 T530 176" stroke="#5EEAD4" stroke-width="2" fill="none"/>
+                  <text x="394" y="236" fill="#E2B857" font-size="11" font-weight="700">04 HOSPITAL-GRADE LOBBY</text>
+                </g>
+
+                <!-- ZONE 05: EXECUTIVE OFFICES, CUBICLES & RESTROOMS (UPPER FLOORS CUTAWAY) -->
+                <g class="iso-zone" data-iso="4" onclick="selectZone(4)">
+                  <rect x="376" y="26" width="160" height="114" fill="#1E293B" stroke="#14B8A6" stroke-width="1.6"/>
+                  <line x1="376" y1="83" x2="536" y2="83" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                  <!-- Office desks & clinical suite icons -->
+                  <rect x="392" y="54" width="38" height="16" rx="2" fill="#F8FAFC" fill-opacity="0.88"/>
+                  <rect x="442" y="54" width="38" height="16" rx="2" fill="#F8FAFC" fill-opacity="0.88"/>
+                  <rect x="492" y="42" width="30" height="28" rx="3" fill="#0D9488" fill-opacity="0.55" stroke="#5EEAD4" stroke-width="1"/>
+                  <rect x="392" y="106" width="52" height="18" rx="2" fill="#E2E8F0" fill-opacity="0.85"/>
+                  <rect x="458" y="106" width="64" height="18" rx="2" fill="#0D9488" fill-opacity="0.45" stroke="#5EEAD4" stroke-width="1"/>
+                  <text x="390" y="18" fill="#5EEAD4" font-size="11" font-weight="700">05 OFFICES &amp; RESTROOMS</text>
+                </g>
+
+                <!-- Flow Arrows -->
+                <path d="M110 218 L142 218" stroke="#14B8A6" stroke-width="2.2" marker-end="none"/>
+                <path d="M224 212 L252 192" stroke="#14B8A6" stroke-width="2.2"/>
+              </svg>
+
+              <div class="iso-caption">
+                <span>Click any zone on the building or tabs above</span>
+                <strong style="color:#E2B857;">100% In-House Owned</strong>
+              </div>
+            </div>
+
+            <!-- RIGHT: DYNAMIC ZONE SPECIFICATION CARD -->
+            <div>
+              <img id="zonePhoto" class="iso-mini-photo" src="./assets/exterior_facade.jpg" alt="Zone architectural photography"/>
+              <div class="zone-detail-kicker" id="zoneKicker">ZONE 01 &middot; FIRST IMPRESSION PERIMETER</div>
+              <h3 class="zone-detail-title" id="zoneTitle">Trash-Free Parking Lots, Curbs &amp; Lawns</h3>
+              <div class="zone-impression" id="zoneImpression">
+                "The leasing tour starts the second a tenant turns off the main road."
+              </div>
+              <ul class="zone-bullets" id="zoneBullets">
+                <li>Daily morning curb, island &amp; perimeter litter policing</li>
+                <li>Manicured lawn borders &amp; planter-bed debris removal</li>
+                <li>Parking deck stairwells, bumpers &amp; entry lanes swept spotless</li>
+                <li>Trash receptacles sanitized &amp; lined on scheduled routes</li>
+              </ul>
+              <div class="zone-qa-bar">
+                <span>Delivery Model: <strong id="zoneOwner">100% In-House Uniformed Day Porters</strong></span>
+                <span>QA Standard: <strong id="zoneQa">Daily Photo Audit</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 04: MEDICAL-GRADE STANDARDS ==================== -->
+      <section class="slide slide-dark" data-slide="4">
+        <div class="slide-inner">
+          <div class="split-editorial">
+            <div>
+              <div class="slide-eyebrow"><span class="eyebrow-bar"></span>04 &middot; Clinical Pedigree Everywhere</div>
+              <h2 class="slide-h2">Hospital-Grade Hygiene.<br/><span class="teal-accent">Standard in Every Office Building.</span></h2>
+              <p class="slide-lead">
+                We specialize in <strong>hospital systems, surgical centers, and medical office buildings</strong>. Rather than reserving clinical protocols only for operating rooms, we train <strong>100% of our cleaning staff</strong> to medical-grade standards &mdash; elevating every commercial tower we serve.
+              </p>
+
+              <div class="protocol-grid">
+                <div class="protocol-card">
+                  <h4>Hospital-Grade Lobby Air &amp; Surfaces</h4>
+                  <p>HEPA-filtered extraction &amp; neutral-scent EPA disinfectants deliver crisp, fresh air with zero harsh chemical masking.</p>
+                </div>
+                <div class="protocol-card">
+                  <h4>Color-Coded Cross-Contamination Control</h4>
+                  <p>Dedicated clinical microfiber zones prevent restroom bacteria from ever migrating to breakrooms or executive desks.</p>
+                </div>
+                <div class="protocol-card">
+                  <h4>Dwell-Time &amp; High-Touch Discipline</h4>
+                  <p>Elevator panels, door hardware, conference tables, and restroom fixtures sanitized to verified surgical dwell standards.</p>
+                </div>
+                <div class="protocol-card">
+                  <h4>OSHA Bloodborne Pathogen Ready</h4>
+                  <p>Every associate holds clinical biohazard &amp; PPE certification for safe, calm response in any tenant or medical suite.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="editorial-photo-card">
+              <img src="./assets/medical_suite.jpg" alt="Pristine modern medical office suite corridor and gleaming stone floor"/>
+              <div style="padding:18px 22px;background:#112240;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:14px;font-weight:700;color:#FFFFFF;">Surgical Center &amp; MOB Certified</div>
+                  <div style="font-size:12px;color:rgba(248,250,252,0.72);">Same clinical discipline applied across every Class-A office floor</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:20px;font-weight:800;color:#5EEAD4;">100%</div>
+                  <div style="font-size:10.5px;color:#E2B857;letter-spacing:0.08em;">STAFF TRAINED</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 05: FULL-TIME BRANDED WORKFORCE ==================== -->
+      <section class="slide slide-light" data-slide="5">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><span class="eyebrow-bar"></span>05 &middot; People Create Consistency</div>
+          <h2 class="slide-h2">A Full-Time Branded Workforce &mdash; <span class="gold-accent">Never Disposable Labor</span></h2>
+          <p class="slide-lead">
+            Cleaning quality is a workforce stability problem. When vendors rely on rotating part-time crews, buildings suffer missed details and security friction. Our model invests in full-time professionals who take visible pride in your property.
+          </p>
+
+          <div class="workforce-grid">
+            <div class="pillar-stack">
+              <div class="pillar-row">
+                <div class="pillar-icon">30+</div>
+                <div>
+                  <h4>Majority Full-Time Associates (30+ Hours/Week)</h4>
+                  <p>Stable career schedules dramatically slash turnover, ensuring the exact same trained professionals learn your building's finishes, tenant preferences, and security rules.</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-icon">EN/ES</div>
+                <div>
+                  <h4>English &amp; Bilingual Day Porters On-Site</h4>
+                  <p>Tenants, receptionists, and building engineers communicate seamlessly in real time &mdash; resolving requests on the spot instead of waiting for after-hours ticket translation.</p>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <div class="pillar-icon">ID</div>
+                <div>
+                  <h4>Crisp Branded Uniforms &amp; Visible Name Tags</h4>
+                  <p>Every associate arrives in tailored, pressed uniforms with photo ID badges &mdash; reinforcing Class-A executive hospitality and clear building security presence.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="workforce-panel">
+              <div>
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#5EEAD4;text-transform:uppercase;">Workforce Retention &amp; Pride Benchmark</div>
+                <h3 style="font-family:var(--font-serif);font-size:24px;margin-top:6px;line-height:1.2;">Consistency Your Tenants Recognize by Name</h3>
+                <div class="stat-big-row">
+                  <div class="stat-box">
+                    <div class="num">30+ hrs</div>
+                    <div class="desc">Full-time weekly commitment per core associate</div>
+                  </div>
+                  <div class="stat-box">
+                    <div class="num">100%</div>
+                    <div class="desc">Background-checked, uniformed &amp; medical-trained</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="badge-preview">
+                <div>
+                  <div style="font-size:10px;font-weight:800;letter-spacing:0.14em;color:#0D9488;text-transform:uppercase;">On-Site Hospitality Badge</div>
+                  <div style="font-size:15px;font-weight:800;color:#0A192F;margin-top:2px;">Carlos Rivera &middot; Lead Day Porter</div>
+                  <div style="font-size:11.5px;color:#475569;">Bilingual (EN / ES) &middot; Medical-Grade Certified</div>
+                </div>
+                <div style="width:38px;height:38px;border-radius:50%;background:#0A192F;color:#E2B857;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;">CR</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 06: SAME-DAY / SAME-HOUR EMERGENCY RESPONSE ==================== -->
+      <section class="slide slide-dark" data-slide="6">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><span class="eyebrow-bar"></span>06 &middot; Zero-Panic Operational Resilience</div>
+          <h2 class="slide-h2">Same-Day &amp; <span class="gold-accent">Same-Hour</span> Rapid Emergency Response</h2>
+          <p class="slide-lead">
+            Building emergencies never wait for business hours. Because our trained remediation specialists and extraction equipment are 100% in-house, one phone call mobilizes immediate action before tenant operations are disrupted.
+          </p>
+
+          <div class="timeline-4">
+            <div class="time-card">
+              <span class="time-badge">0 &ndash; 15 MIN</span>
+              <h4>Direct Live Dispatch</h4>
+              <p>Immediate escalation to regional operations supervisor &mdash; no voicemail queues or third-party call centers.</p>
+            </div>
+            <div class="time-card">
+              <span class="time-badge">UNDER 60 MIN</span>
+              <h4>In-House Crew Mobilized</h4>
+              <p>Certified technicians arrive with commercial water extractors, air movers, and OSHA biohazard kits.</p>
+            </div>
+            <div class="time-card">
+              <span class="time-badge">CONTAINMENT</span>
+              <h4>Medical-Grade Remediation</h4>
+              <p>Immediate water extraction, antimicrobial treatment, odor neutralization, and safe zone isolation.</p>
+            </div>
+            <div class="time-card">
+              <span class="time-badge">SIGN-OFF</span>
+              <h4>Engineer Closeout Report</h4>
+              <p>Timestamped before/after photo documentation delivered directly to the Building Engineer &amp; PM.</p>
+            </div>
+          </div>
+
+          <div class="emergency-scenarios">
+            <div class="scenario-box">
+              <strong>Flood &amp; Water Intrusion Remediation</strong>
+              <p>Burst supply lines, HVAC condensate overflows, and storm-driven lobby water extracted rapidly to prevent mold &amp; drywall damage.</p>
+            </div>
+            <div class="scenario-box">
+              <strong>Bloodborne Pathogens &amp; Biohazards</strong>
+              <p>OSHA-compliant medical containment and surgical-grade terminal disinfection for clinics, restrooms, and public corridors.</p>
+            </div>
+            <div class="scenario-box">
+              <strong>High-Visibility Spills &amp; VIP Blitzes</strong>
+              <p>Immediate lobby coffee/glass spills, loading dock leaks, or surprise investor walk-through resets handled same-hour.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 07: 100% IN-HOUSE ANCILLARY SPECIALTIES ==================== -->
+      <section class="slide slide-light" data-slide="7">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><span class="eyebrow-bar"></span>07 &middot; Zero Sub-Contracting Power</div>
+          <h2 class="slide-h2">Every Ancillary Specialty &mdash; <span class="teal-accent">100% In-House</span></h2>
+          <p class="slide-lead">
+            Other janitorial companies broker out specialty work and tack on 20&ndash;35% markups. We own the equipment, certifications, and full-time specialists across all five high-skill disciplines. Select a specialty to inspect our technical standard:
+          </p>
+
+          <div class="spec-tabs" id="specTabs">
+            <button class="spec-btn active" data-spec="0" onclick="selectSpec(0)">High-Rise Windows</button>
+            <button class="spec-btn" data-spec="1" onclick="selectSpec(1)">High Dusting (No Limit)</button>
+            <button class="spec-btn" data-spec="2" onclick="selectSpec(2)">Stone &amp; Hard Floors</button>
+            <button class="spec-btn" data-spec="3" onclick="selectSpec(3)">Pressure Washing</button>
+            <button class="spec-btn" data-spec="4" onclick="selectSpec(4)">True-Steam Zero-Residue Carpet</button>
+          </div>
+
+          <div class="spec-detail-grid">
+            <div>
+              <div class="zone-detail-kicker" id="specKicker">SPECIALTY 01 &middot; EXTERIOR &amp; ATRIUM GLAZING</div>
+              <h3 class="zone-detail-title" id="specTitle">High-Rise Window Cleaning &mdash; Any Building Complexity</h3>
+              <p id="specDesc" style="font-size:14.5px;line-height:1.58;color:var(--ink-soft);margin-bottom:16px;">
+                From single-story medical plazas to multi-story curtain-wall glass towers, our certified in-house glazing teams deliver spotless, mineral- and water-stain-free clarity without hiring outside window contractors.
+              </p>
+              <ul class="zone-bullets" id="specBullets">
+                <li>Any height or architectural overhang complexity</li>
+                <li>Hard-water stain &amp; mineral scale restoration</li>
+                <li>Interior atrium, partition &amp; lobby glass detailing</li>
+                <li>Unified COI &amp; safety compliance under one vendor</li>
+              </ul>
+            </div>
+
+            <div class="spec-highlight-box">
+              <div>
+                <img id="specPhoto" src="./assets/highrise_glass.jpg" alt="Architectural specialty detail" style="width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px;border:1px solid rgba(255,255,255,0.14);"/>
+                <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#E2B857;text-transform:uppercase;">Technical Edge</div>
+                <div id="specEdge" style="font-size:16px;font-weight:700;color:#FFFFFF;margin-top:4px;line-height:1.35;">Pure De-Ionized Clarity &middot; Zero Subcontractor Markup</div>
+              </div>
+              <div style="padding-top:12px;border-top:1px solid rgba(255,255,255,0.12);display:flex;justify-content:space-between;font-size:12px;color:#5EEAD4;">
+                <span>Bundled in Fixed Per-Sq-Ft Rate</span>
+                <strong>IN-HOUSE CREW</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 08: INTERACTIVE FIXED-COST ROI CALCULATOR ==================== -->
+      <section class="slide slide-light" data-slide="8">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><span class="eyebrow-bar"></span>08 &middot; Fixed-Cost Consolidation Economics</div>
+          <h2 class="slide-h2">All-Inclusive Per-Sq-Ft <span class="teal-accent">ROI Calculator</span></h2>
+          <p class="slide-lead">
+            Because 100% in-house delivery removes subcontractor markups, our all-inclusive curb-to-cubicle rate is often <strong>at or only slightly above basic janitorial alone</strong> &mdash; while saving substantial total annual spend.
+          </p>
+
+          <div class="calc-layout">
+            <div class="calc-controls">
+              <div class="control-group">
+                <label for="sqftSlider">
+                  <span>Cleanable Building Area</span>
+                  <span class="sqft-readout" id="sqftVal">150,000 sq ft</span>
+                </label>
+                <input type="range" id="sqftSlider" class="exec-slider" min="25000" max="500000" step="5000" value="150000" oninput="recalcROI()"/>
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;">
+                  <span>25,000 sq ft</span><span>250,000 sq ft</span><span>500,000 sq ft</span>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label><span>Asset Class</span></label>
+                <div class="seg-group" id="classBtns">
+                  <button class="seg-btn active" type="button" data-mult="1.0" onclick="setAssetClass(this)">Class-A Office</button>
+                  <button class="seg-btn" type="button" data-mult="1.22" onclick="setAssetClass(this)">Medical / MOB</button>
+                  <button class="seg-btn" type="button" data-mult="1.10" onclick="setAssetClass(this)">Corp Campus</button>
+                </div>
+              </div>
+
+              <div class="control-group">
+                <label><span>Current Specialty Sub-Vendors</span></label>
+                <div class="seg-group" id="vendorBtns">
+                  <button class="seg-btn" type="button" data-v="4" onclick="setVendors(this)">4 Vendors</button>
+                  <button class="seg-btn active" type="button" data-v="5" onclick="setVendors(this)">5 Vendors</button>
+                  <button class="seg-btn" type="button" data-v="6" onclick="setVendors(this)">6+ Vendors</button>
+                </div>
+              </div>
+
+              <div style="background:var(--gold-tint);border-left:3px solid var(--gold);padding:12px 14px;border-radius:0 10px 10px 0;font-size:12.5px;color:var(--ink-soft);line-height:1.45;">
+                <strong>Included in Fixed Rate:</strong> Daily Medical-Grade Janitorial + High-Rise Windows + High Dusting + Pressure Washing + Stone Honing/Sealing + True-Steam Carpet Extraction + Priority Rapid Dispatch.
+              </div>
+            </div>
+
+            <div class="calc-results">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                  <span style="font-size:11.5px;font-weight:700;letter-spacing:0.14em;color:#5EEAD4;text-transform:uppercase;">Annual Cost Consolidation Model</span>
+                  <span id="rateSummary" style="font-size:13px;font-weight:700;color:#E2B857;">$0.21 / sq ft / mo All-In</span>
+                </div>
+
+                <div class="bar-compare">
+                  <div>
+                    <div class="bar-row-head">
+                      <span>Traditional Multi-Vendor (Base + Subs + Markups)</span>
+                      <strong id="legacyTotal" style="color:#FCA5A5;">$456,300 / yr</strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill bar-legacy" id="barLegacy" style="width:100%;"></div></div>
+                    <div id="legacySub" style="font-size:11.5px;color:rgba(248,250,252,0.65);margin-top:4px;">Avg $0.254 / sq ft / mo across 5 disconnected invoices</div>
+                  </div>
+
+                  <div>
+                    <div class="bar-row-head">
+                      <span>Curb-to-Cubicle All-In-One Fixed Rate (100% In-House)</span>
+                      <strong id="unifiedTotal" style="color:#5EEAD4;">$378,000 / yr</strong>
+                    </div>
+                    <div class="bar-track"><div class="bar-fill bar-unified" id="barUnified" style="width:82%;"></div></div>
+                    <div id="unifiedSub" style="font-size:11.5px;color:rgba(248,250,252,0.65);margin-top:4px;">Fixed $0.210 / sq ft / mo &mdash; 1 invoice, zero sub-contractor markup</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="savings-banner">
+                <div class="sav-metric">
+                  <div class="sv" id="annualSavings">$78,300</div>
+                  <div class="sl">Est. Annual Savings</div>
+                </div>
+                <div class="sav-metric">
+                  <div class="sv" id="savingsPct">17.2%</div>
+                  <div class="sl">Total Cost Reduction</div>
+                </div>
+                <div class="sav-metric">
+                  <div class="sv" id="hoursSaved">180 hrs</div>
+                  <div class="sl">PM Admin Reclaimed / Yr</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 09: SEAMLESS 30-DAY TRANSITION ==================== -->
+      <section class="slide slide-light" data-slide="9">
+        <div class="slide-inner">
+          <div class="slide-eyebrow"><span class="eyebrow-bar"></span>09 &middot; Zero-Disruption Onboarding</div>
+          <h2 class="slide-h2">30-Day Turnkey Transition &amp; Quality Governance</h2>
+          <p class="slide-lead">
+            Switching facility partners should feel effortless to your tenants and engineers. Our proven 4-week mobilization plan resets your entire property from curb to cubicle without a single missed shift.
+          </p>
+
+          <div class="roadmap-4">
+            <div class="road-card">
+              <div class="road-days">DAYS 01 &ndash; 07</div>
+              <h4>5-Zone Asset Audit</h4>
+              <p>Joint walk-through with Building Engineer &amp; PM mapping stone surfaces, high-dust heights, glass access, and emergency shutoffs.</p>
+            </div>
+            <div class="road-card">
+              <div class="road-days">DAYS 08 &ndash; 14</div>
+              <h4>Full-Time Team Badging</h4>
+              <p>Background-checked 30+ hr/wk associates and bilingual day porters issued crisp branded uniforms, name tags &amp; medical protocol checklists.</p>
+            </div>
+            <div class="road-card highlight">
+              <div class="road-days">DAYS 15 &ndash; 21</div>
+              <h4>Curb-to-Cubicle Reset</h4>
+              <p>Initial deep baseline: pressure-washed sidewalks &amp; docks, spotless windows, honed lobby stone, and zero-residue carpet extraction.</p>
+            </div>
+            <div class="road-card highlight">
+              <div class="road-days">DAYS 22 &ndash; 30+</div>
+              <h4>KPI Governance Cadence</h4>
+              <p>Monthly scorecards, proactive specialty scheduling, and direct 24/7 rapid-response dispatch line active for your engineering desk.</p>
+            </div>
+          </div>
+
+          <div class="audience-ribbon" style="margin-top:22px;background:var(--navy);color:#FFFFFF;border-color:rgba(200,155,60,0.35);">
+            <div class="aud-item"><strong style="color:#E2B857;">Single Fixed Invoice</strong><span style="color:rgba(248,250,252,0.76);">Predictable monthly budget line</span></div>
+            <div class="aud-item"><strong style="color:#E2B857;">Digital QA Audits</strong><span style="color:rgba(248,250,252,0.76);">Zone-by-zone photo verification</span></div>
+            <div class="aud-item"><strong style="color:#E2B857;">Dedicated Account Lead</strong><span style="color:rgba(248,250,252,0.76);">One call for routine &amp; emergency</span></div>
+            <div class="aud-item"><strong style="color:#E2B857;">Zero Sub-Contractors</strong><span style="color:rgba(248,250,252,0.76);">100% insured W-2 in-house staff</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 10: EXECUTIVE WALK-THROUGH CTA ==================== -->
+      <section class="slide slide-dark" data-slide="10">
+        <div class="slide-inner">
+          <div class="closing-grid">
+            <div>
+              <div class="slide-eyebrow"><span class="eyebrow-bar"></span>10 &middot; Next Step</div>
+              <h2 class="slide-h1" style="font-size:clamp(32px,3.4vw,46px);">
+                Schedule Your Complimentary<br/>
+                <span class="gold-accent">Curb-to-Cubicle Property Audit</span>
+              </h2>
+              <p class="slide-lead" style="margin-bottom:24px;">
+                In 60 minutes on-site, our operations team will walk your exterior perimeter, glass facade, lobby, and tenant suites &mdash; and return within 72 hours with a transparent, all-inclusive fixed per-sq-ft consolidation proposal.
+              </p>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;">
+                <button class="btn-primary" type="button" onclick="goToSlide(8)">Review Custom Sq-Ft Estimate &#8594;</button>
+                <button class="btn-ghost" type="button" onclick="goToSlide(1)">Restart Executive Deck</button>
+              </div>
+            </div>
+
+            <div class="closing-card">
+              <img src="./assets/executive_briefing.jpg" alt="Executive property walk-through consultation" style="width:100%;height:176px;object-fit:cover;border-radius:12px;margin-bottom:16px;border:1px solid rgba(255,255,255,0.12);"/>
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.14em;color:#5EEAD4;text-transform:uppercase;margin-bottom:6px;">What You Receive Within 72 Hours</div>
+              <ul class="check-list" style="margin-bottom:18px;">
+                <li><span class="icon-ok">&#10003;</span><span>5-Zone Photo Condition Report (Curb &rarr; Cubicle)</span></li>
+                <li><span class="icon-ok">&#10003;</span><span>Side-by-Side Current Spend vs. Fixed Per-Sq-Ft Rate</span></li>
+                <li><span class="icon-ok">&#10003;</span><span>Custom 12-Month Window, Stone &amp; Carpet Care Calendar</span></li>
+              </ul>
+              <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);display:flex;justify-content:space-between;align-items:center;font-size:12.5px;">
+                <div>
+                  <div style="font-weight:700;color:#FFFFFF;">[Your Company Name]</div>
+                  <div style="color:rgba(248,250,252,0.68);">Commercial &amp; Medical Facility Partners</div>
+                </div>
+                <div style="text-align:right;color:#E2B857;font-weight:700;">
+                  24/7 Dispatch Ready
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SALES REP TALK-TRACK COACHING DRAWER -->
+    <aside class="talktrack-drawer" id="talkTrackDrawer" aria-label="Sales Representative Talk Track">
+      <div class="tt-head">
+        <strong id="ttSlideBadge">SLIDE 01 &middot; REP TALK-TRACK</strong>
+        <button class="tt-close" type="button" onclick="toggleTalkTrack()" aria-label="Close talk track">&times;</button>
+      </div>
+      <div class="tt-body">
+        <div class="tt-section-label">Executive Opening Line</div>
+        <div id="ttScript">Open by framing the building as a single brand experience: "Most cleaning vendors only look at trash cans after 6 PM. We protect your asset from the street curb all the way to the executive cubicle — with one in-house team and one fixed per-sq-ft rate."</div>
+        <div class="tt-section-label">Discovery Question to Ask</div>
+        <div id="ttQuestion">"How many different cleaning, window, carpet, and pressure-washing invoices crossed your desk last quarter?"</div>
+        <div class="tt-section-label">Objection Handler</div>
+        <div id="ttObjection">If they say "We already have a janitorial contract": Pivot to ancillary headaches — ask who handles gum on sidewalks, high dusting, or a 7 AM restroom flood.</div>
+      </div>
+    </aside>
+
+    <!-- FOOTER PROGRESS STRIP -->
+    <footer class="deck-footer">
+      <div id="footerSlideName">01 / 10 &mdash; Executive Cover &amp; Value Proposition</div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill" style="width:10%;"></div></div>
+      <div>Use &larr; / &rarr; arrows or click tabs &middot; Toggle Rep Talk-Track for coaching</div>
+    </footer>
+  </div>
+
+  <script>
+    const SLIDE_META = [
+      {
+        name: "01 / 10 — Executive Cover & Value Proposition",
+        script: "Frame the entire meeting in 30 seconds: 'We deliver all things cleaning from the curb to the cubicle — hospital-grade trained full-time staff, 100% in-house specialties, and same-hour emergency response under one fixed per-sq-ft rate.'",
+        question: "'When a leasing prospect walks from your parking lot into your main lobby today, which touchpoint makes you proudest — and which one creates friction?'",
+        objection: "'We have an incumbent cleaner.' -> 'Most clients we win had one too; they switched because their base cleaner subcontracted windows, carpet, and stone at 25% markups.'"
+      },
+      {
+        name: "02 / 10 — Multi-Vendor Burden vs. Single Accountability",
+        script: "Highlight vendor sprawl: Property managers didn't sign up to coordinate 6 separate contractors. Every handoff creates finger-pointing and hidden markup.",
+        question: "'How many hours a month does your engineering or management team spend chasing window washers, carpet crews, or emergency callbacks?'",
+        objection: "'Bundling sounds expensive.' -> 'Because we never subcontract, we eliminate 20–35% broker markups — jump to Slide 08 to prove it with your exact square footage.'"
+      },
+      {
+        name: "03 / 10 — Interactive 5-Zone Curb-to-Cubicle Explorer",
+        script: "Click live through Zones 01 to 05 on screen during the meeting! Paint the sensory journey: trash-free lots, bright white gum-free sidewalks, streak-free glass, hospital-grade lobby air, and spotless offices.",
+        question: "'Which of these five zones triggers the most tenant work orders right now?'",
+        objection: "'Our landscaper handles exterior trash.' -> 'Landscapers visit once a week; our uniformed day porters police curbs, sidewalks, entryways, and docks daily.'"
+      },
+      {
+        name: "04 / 10 — Medical-Grade Standards Everywhere",
+        script: "Lean into clinical authority: 'Because we serve hospital systems and surgical centers, every single associate is trained to medical cleaning standards — so your Class-A office gets clinical hygiene automatically.'",
+        question: "'Have tenant expectations around restroom sanitation and indoor air quality stayed permanently elevated since return-to-office?'",
+        objection: "'We're a standard office, not a hospital.' -> 'That's the advantage — you gain surgical-grade dwell times and fresh, odor-free lobby air without paying specialty hospital surcharges.'"
+      },
+      {
+        name: "05 / 10 — Full-Time Branded Workforce (30+ Hrs/Wk)",
+        script: "Contrast career associates against transient labor: 'Most cleaners treat staff as disposable 10-hour part-timers. Our core teams work 30+ hours/week in crisp branded uniforms with name tags — plus English & bilingual day porters.'",
+        question: "'How often do you see unfamiliar faces in your building's cleaning crew — and how does that affect security badge management?'",
+        objection: "'Does full-time labor drive up cost?' -> 'Actually the opposite: low turnover cuts retraining errors, broken fixtures, and supervisor firefighting dramatically.'"
+      },
+      {
+        name: "06 / 10 — Same-Day & Same-Hour Rapid Emergency Response",
+        script: "Speak directly to the Building Engineer: 'When a pipe breaks or a biohazard spill happens at 8 AM, we respond same-hour with our own extraction and OSHA-certified team — no waiting two days for an outside vendor.'",
+        question: "'Walk me through the last flood or urgent spill in your building — how long did it take to get a certified crew on-site?'",
+        objection: "'We have an emergency restoration company on call.' -> 'External restoration firms bill huge minimums and take hours; our in-house crew is already familiar with your building layout.'"
+      },
+      {
+        name: "07 / 10 — 100% In-House Specialty Ancillaries",
+        script: "Click the specific tab matching their building's pain point! Emphasize: zero height limits on high dusting, any high-rise window complexity, stone honing/polishing, and true-steam encapsulation carpet extraction with ZERO sticky residue.",
+        question: "'Have your carpets ever looked darker two weeks after a vendor cleaned them? That's leftover soap residue — our true-steam encapsulation extracts 100% of chemistry.'",
+        objection: "'Our atrium windows are tricky.' -> 'No complexity or height limits — our own certified high-rise glazing crews handle it under our unified COI.'"
+      },
+      {
+        name: "08 / 10 — Interactive Fixed-Cost Per-Sq-Ft ROI Calculator",
+        script: "Drag the slider LIVE to their building's exact square footage! Show that all-inclusive fixed per-sq-ft pricing lands at or slightly above basic janitorial alone while eliminating multi-vendor spend.",
+        question: "'If we locked every exterior, glass, stone, carpet, and daily medical-grade service into one fixed rate near your current janitorial spend, what would that free up for your team?'",
+        objection: "'Let me compare line-by-line with our current budget.' -> 'Perfect — let's book a 60-minute walk-through and deliver an exact audited line-by-line sheet in 72 hours.'"
+      },
+      {
+        name: "09 / 10 — Seamless 30-Day Transition Plan",
+        script: "De-risk the decision: Property managers fear transition chaos. Walk through Days 1–30 showing badge onboarding, deep curb-to-cubicle baseline reset, and monthly engineer scorecards.",
+        question: "'When does your current contract window allow a smooth 30-day mobilization?'",
+        objection: "'Switching right before a leasing season is risky.' -> 'Our Days 15–21 baseline reset actually gives you a brand-new curb-to-cubicle shine right in time for tenant tours.'"
+      },
+      {
+        name: "10 / 10 — Executive Walk-Through & 72-Hour Proposal",
+        script: "Close cleanly with a low-friction next step: Offer a complimentary 60-minute Curb-to-Cubicle Property Audit with a photo condition report and fixed per-sq-ft comparison within 72 hours.",
+        question: "'Does Tuesday or Thursday morning work better for a 60-minute walk with your Building Engineer?'",
+        objection: "'Send me a brochure first.' -> 'This interactive deck is live for your whole team anytime — and a 60-minute walk lets us replace estimates with guaranteed fixed numbers.'"
+      }
+    ];
+
+    const ZONES = [
+      {
+        kicker: "ZONE 01 · FIRST IMPRESSION PERIMETER",
+        title: "Trash-Free Parking Lots, Curbs & Lawns",
+        impression: "\"The leasing tour starts the second a tenant turns off the main road.\"",
+        photo: "./assets/exterior_facade.jpg",
+        bullets: [
+          "Daily morning curb, island & perimeter litter policing",
+          "Manicured lawn borders & planter-bed debris removal",
+          "Parking deck lanes, stairwells & bumpers kept spotless",
+          "Exterior receptacles sanitized & lined on schedule"
+        ],
+        owner: "100% In-House Uniformed Day Porters",
+        qa: "Daily Perimeter Audit"
+      },
+      {
+        kicker: "ZONE 02 · ARRIVAL PLAZA & BACK-OF-HOUSE",
+        title: "Bright White Sidewalks, Entryways, Docks & Dumpsters",
+        impression: "\"Stain-free, gum-free walkways and odor-free loading docks signal true Class-A pride.\"",
+        photo: "./assets/exterior_facade.jpg",
+        bullets: [
+          "Hot-water gum, grease & stain removal on bright white sidewalks",
+          "Freshly pressure-washed main entryways & vestibule mats",
+          "Sanitized, degreased loading docks & service corridors",
+          "Odor-controlled, pressure-washed dumpster enclosures"
+        ],
+        owner: "In-House Commercial Pressure Washing Crew",
+        qa: "Scheduled + Rapid Blitz"
+      },
+      {
+        kicker: "ZONE 03 · ARCHITECTURAL BUILDING ENVELOPE",
+        title: "Spotless, Water-Stain-Free High-Rise Glass",
+        impression: "\"Crystal-clear glass lets natural daylight showcase every floor plate.\"",
+        photo: "./assets/highrise_glass.jpg",
+        bullets: [
+          "High-rise exterior window cleaning — any building complexity",
+          "Hard-water mineral stain removal & frame detailing",
+          "Streak-free atrium, vestibule & conference room glass",
+          "Zero subcontractor coordination or separate COI risk"
+        ],
+        owner: "Certified In-House High-Rise Glazing Team",
+        qa: "Zero-Streak Daylight Check"
+      },
+      {
+        kicker: "ZONE 04 · THE SIGNATURE ARRIVAL EXPERIENCE",
+        title: "Fresh, Clean Hospital-Grade Lobby Air & Finishes",
+        impression: "\"Step through the doors into crisp clinical air and mirror-honed stone.\"",
+        photo: "./assets/hero_lobby.jpg",
+        bullets: [
+          "Fresh, neutral hospital-grade indoor air (zero harsh perfumes)",
+          "Natural stone honing, polishing & sealed marble reflections",
+          "Fingerprint-free stainless elevator doors, rails & turnstiles",
+          "Zero-limit high dusting across soaring atrium beams & lights"
+        ],
+        owner: "Medical-Trained Porters + Stone Specialists",
+        qa: "Hourly Day Porter Rounds"
+      },
+      {
+        kicker: "ZONE 05 · TENANT WORKSPACES & SANITATION",
+        title: "Spotless Offices, Cubicles, Restrooms & Carpets",
+        impression: "\"Healthy workspaces where tenants stay longer and renew with confidence.\"",
+        photo: "./assets/medical_suite.jpg",
+        bullets: [
+          "Surgical-grade restroom sanitization & touchpoint disinfection",
+          "True-steam encapsulation carpet extraction — zero sticky residue",
+          "Stripped/sealed wax & poly-coated tile, stone & vinyl floors",
+          "Spotless cubicles, breakrooms, conference suites & vents"
+        ],
+        owner: "Full-Time 30+ Hr/Wk Medical-Trained Crew",
+        qa: "Nightly + Monthly Scorecard"
+      }
+    ];
+
+    const SPECIALTIES = [
+      {
+        kicker: "SPECIALTY 01 · EXTERIOR & ATRIUM GLAZING",
+        title: "High-Rise Window Cleaning — Any Building Complexity",
+        desc: "From medical office plazas to complex high-rise glass towers, our certified in-house glazing teams deliver spotless, mineral- and water-stain-free clarity without outside subcontractors.",
+        bullets: [
+          "Any height, setback, or architectural overhang complexity",
+          "Hard-water stain & mineral deposit restoration",
+          "Interior atrium, partition & lobby glass detailing",
+          "Single-vendor safety & insurance compliance"
+        ],
+        photo: "./assets/highrise_glass.jpg",
+        edge: "Pure De-Ionized Clarity · Zero Subcontractor Markup"
+      },
+      {
+        kicker: "SPECIALTY 02 · OVERHEAD ARCHITECTURE",
+        title: "High Dusting — Zero Height Limits",
+        desc: "Soaring Class-A lobbies, exposed ceiling ductwork, structural beams, and recessed architectural fixtures collect allergens and dust. Our in-house lift-certified teams clean safely at any height.",
+        bullets: [
+          "No height limits — multi-story atriums & overhead trusses",
+          "HEPA capture vacuum systems protect indoor air quality",
+          "Architectural lighting louvers, vents & pipes detailed",
+          "Scheduled off-hours with zero disruption to tenants"
+        ],
+        photo: "./assets/hero_lobby.jpg",
+        edge: "HEPA Capture · Lift-Certified In-House Specialists"
+      },
+      {
+        kicker: "SPECIALTY 03 · HARD-SURFACE RESTORATION",
+        title: "Specialized Stone, Tile, Terrazzo & Vinyl Floor Care",
+        desc: "Protect your capital investment across every lobby and corridor. Our floor artisans perform diamond stone honing and polishing alongside precision stripping and sealing of wax and poly-coated surfaces.",
+        bullets: [
+          "Natural marble, travertine & limestone honing & polishing",
+          "Stripping & sealing of wax and poly-coated tile, stone & vinyl",
+          "Slip-resistant medical-grade high-traffic finishes",
+          "Extends architectural floor lifespan by 5–10+ years"
+        ],
+        photo: "./assets/medical_suite.jpg",
+        edge: "Diamond Honing & Poly-Coat Protection In-House"
+      },
+      {
+        kicker: "SPECIALTY 04 · EXTERIOR SANITATION",
+        title: "Commercial Hot-Water Pressure Washing",
+        desc: "Restore bright white sidewalks, clean entrance plazas, degreased loading docks, and odor-free dumpster pads — keeping exterior hardscapes as immaculate as your executive boardroom.",
+        bullets: [
+          "High-temp gum, oil & rust removal on concrete sidewalks",
+          "Entryways, columns, awnings & parking deck landings",
+          "Sanitized loading docks & degreased dumpster pads",
+          "Water-reclaim compliant & scheduled overnight"
+        ],
+        photo: "./assets/exterior_facade.jpg",
+        edge: "Bright White Sidewalks & Odor-Free Docks Year-Round"
+      },
+      {
+        kicker: "SPECIALTY 05 · DEEP TEXTILE HYGIENE",
+        title: "True-Steam Hot-Water Carpet Extraction (Zero Residue)",
+        desc: "Conventional shampooing leaves behind sticky soap that acts like a dirt magnet. We use true-steam hot-water extraction with pure encapsulation-only chemistry that is 100% extracted.",
+        bullets: [
+          "Encapsulation-only chemistry — completely extracted",
+          "Zero sticky detergent residue (prevents rapid re-soiling)",
+          "Deep allergen, dust-mite & traffic-lane restoration",
+          "Rapid dry times ready for morning tenant occupancy"
+        ],
+        photo: "./assets/executive_briefing.jpg",
+        edge: "100% Chemistry Extracted · Zero Sticky Residue"
+      }
+    ];
+
+    let currentSlide = 1;
+    const totalSlides = 10;
+    let assetMult = 1.0;
+    let vendorCount = 5;
+
+    function goToSlide(n) {
+      if (n < 1 || n > totalSlides) return;
+      currentSlide = n;
+      document.querySelectorAll('.slide').forEach(s => {
+        s.classList.toggle('active', Number(s.dataset.slide) === n);
+      });
+      document.querySelectorAll('.slide-pill').forEach(p => {
+        p.classList.toggle('active', Number(p.dataset.slide) === n);
+      });
+      document.getElementById('btnPrev').disabled = (n === 1);
+      document.getElementById('btnNext').disabled = (n === totalSlides);
+      document.getElementById('progressFill').style.width = `${(n / totalSlides) * 100}%`;
+
+      const meta = SLIDE_META[n - 1];
+      document.getElementById('footerSlideName').textContent = meta.name;
+      document.getElementById('ttSlideBadge').textContent = `SLIDE ${String(n).padStart(2,'0')} · REP TALK-TRACK`;
+      document.getElementById('ttScript').textContent = meta.script;
+      document.getElementById('ttQuestion').textContent = meta.question;
+      document.getElementById('ttObjection').textContent = meta.objection;
+    }
+
+    function nextSlide() { if (currentSlide < totalSlides) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 1) goToSlide(currentSlide - 1); }
+
+    function toggleTalkTrack() {
+      const drawer = document.getElementById('talkTrackDrawer');
+      const btn = document.getElementById('talkTrackToggle');
+      const isOpen = drawer.classList.toggle('open');
+      btn.classList.toggle('active', isOpen);
+    }
+
+    function selectZone(idx) {
+      const z = ZONES[idx];
+      document.querySelectorAll('.zone-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.zone) === idx));
+      document.querySelectorAll('.iso-zone').forEach(g => g.classList.toggle('active-zone', Number(g.dataset.iso) === idx));
+      document.getElementById('isoActiveTag').textContent = `ZONE 0${idx + 1} ACTIVE`;
+      document.getElementById('zonePhoto').src = z.photo;
+      document.getElementById('zoneKicker').textContent = z.kicker;
+      document.getElementById('zoneTitle').textContent = z.title;
+      document.getElementById('zoneImpression').textContent = z.impression;
+      document.getElementById('zoneOwner').textContent = z.owner;
+      document.getElementById('zoneQa').textContent = z.qa;
+      document.getElementById('zoneBullets').innerHTML = z.bullets.map(b => `<li>${b}</li>`).join('');
+    }
+
+    function selectSpec(idx) {
+      const s = SPECIALTIES[idx];
+      document.querySelectorAll('.spec-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.spec) === idx));
+      document.getElementById('specKicker').textContent = s.kicker;
+      document.getElementById('specTitle').textContent = s.title;
+      document.getElementById('specDesc').textContent = s.desc;
+      document.getElementById('specPhoto').src = s.photo;
+      document.getElementById('specEdge').textContent = s.edge;
+      document.getElementById('specBullets').innerHTML = s.bullets.map(b => `<li>${b}</li>`).join('');
+    }
+
+    function setAssetClass(btn) {
+      document.querySelectorAll('#classBtns .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      assetMult = parseFloat(btn.dataset.mult);
+      recalcROI();
+    }
+
+    function setVendors(btn) {
+      document.querySelectorAll('#vendorBtns .seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      vendorCount = parseInt(btn.dataset.v, 10);
+      recalcROI();
+    }
+
+    function fmtUSD(v) {
+      return '$' + Math.round(v).toLocaleString('en-US');
+    }
+
+    function recalcROI() {
+      const sqft = parseInt(document.getElementById('sqftSlider').value, 10);
+      document.getElementById('sqftVal').textContent = sqft.toLocaleString('en-US') + ' sq ft';
+
+      // Base realistic commercial cleaning benchmark:
+      // Scale efficiency slightly lowers per-sqft rate on very large buildings
+      const scaleFactor = sqft > 250000 ? 0.92 : (sqft < 60000 ? 1.08 : 1.0);
+      const baseJanitorialRate = 0.185 * assetMult * scaleFactor; // $/sqft/mo basic janitorial alone
+      const subPenalty = vendorCount === 4 ? 0.056 : (vendorCount === 5 ? 0.069 : 0.084);
+      const legacyRate = baseJanitorialRate + subPenalty; // multi-vendor effective $/sqft/mo
+      const unifiedRate = baseJanitorialRate + 0.024 * assetMult; // all-in-one fixed rate slightly above basic janitorial alone
+
+      const legacyAnnual = sqft * legacyRate * 12;
+      const unifiedAnnual = sqft * unifiedRate * 12;
+      const savings = Math.max(0, legacyAnnual - unifiedAnnual);
+      const pct = (savings / legacyAnnual) * 100;
+      const pmHours = Math.round(vendorCount * 36);
+
+      document.getElementById('rateSummary').textContent = `$${unifiedRate.toFixed(3)} / sq ft / mo All-In`;
+      document.getElementById('legacyTotal').textContent = `${fmtUSD(legacyAnnual)} / yr`;
+      document.getElementById('unifiedTotal').textContent = `${fmtUSD(unifiedAnnual)} / yr`;
+      document.getElementById('legacySub').textContent = `Avg $${legacyRate.toFixed(3)} / sq ft / mo across ${vendorCount}${vendorCount === 6 ? '+' : ''} disconnected invoices`;
+      document.getElementById('unifiedSub').textContent = `Fixed $${unifiedRate.toFixed(3)} / sq ft / mo — 1 invoice, zero sub-contractor markup`;
+      document.getElementById('barUnified').style.width = `${Math.max(40, Math.round((unifiedAnnual / legacyAnnual) * 100))}%`;
+      document.getElementById('annualSavings').textContent = fmtUSD(savings);
+      document.getElementById('savingsPct').textContent = `${pct.toFixed(1)}%`;
+      document.getElementById('hoursSaved').textContent = `${pmHours} hrs`;
+    }
+
+    document.querySelectorAll('.slide-pill').forEach(p => {
+      p.addEventListener('click', () => goToSlide(Number(p.dataset.slide)));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    // Expose helpers for interactive demos & testing
+    window.goToSlide = goToSlide;
+    window.selectZone = selectZone;
+    window.selectSpec = selectSpec;
+    window.toggleTalkTrack = toggleTalkTrack;
+    window.recalcROI = recalcROI;
+
+    recalcROI();
+    goToSlide(1);
+  </script>
+</body>
+</html>
