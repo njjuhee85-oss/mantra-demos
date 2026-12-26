@@ -337,14 +337,14 @@ code, pre, .mono { font-family: var(--sz-font-mono); }
 .byte-strip {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 14px;
+  gap: 5px;
+  padding: 12px;
   background: var(--sz-bg-0);
   border: 1px solid var(--sz-border-subtle);
   border-radius: var(--sz-radius-lg);
 }
 .byte-cell {
-  width: 46px;
+  width: 38px;
   border-radius: var(--sz-radius-sm);
   overflow: hidden;
   border: 1px solid var(--sz-border-default);
