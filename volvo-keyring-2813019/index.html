@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Volvo Rally 2026 CNC Metal Keyring | Interactive 3D CAD Inspector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #0b0e13;
+      --bg-panel: rgba(15, 19, 26, 0.86);
+      --bg-control: rgba(255, 255, 255, 0.05);
+      --bg-control-active: #e6ecf5;
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --text-primary: #f1f5f9;
+      --text-muted: #9aa7b8;
+      --text-inverse: #0b0e13;
+      --accent-brass: #d4a64a;
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      --text-heading: 1.125rem;
+      --text-body: 0.9375rem;
+      --text-sm: 0.8125rem;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #1a212e 0%, #0d1118 58%, #07090d 100%);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #viewport {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    #viewport:active {
+      cursor: grabbing;
+    }
+
+    /* Single-line top bar bleeding seamlessly over full-screen 3D stage */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.125rem 1.75rem;
+      pointer-events: none;
+    }
+
+    .brand {
+      pointer-events: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 0.875rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .topbar-actions {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .spec-toggle {
+      appearance: none;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spec-toggle:hover,
+    .spec-toggle[aria-expanded="true"] {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Collapsible CNC Specification Sheet (Right Side) */
+    .spec-drawer {
+      position: fixed;
+      top: 4.5rem;
+      right: 1.75rem;
+      z-index: 12;
+      width: min(21rem, calc(100vw - 2.5rem));
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 1.25rem 1.35rem;
+      backdrop-filter: blur(16px);
+      transform: translateY(0);
+      opacity: 1;
+      transition: opacity 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spec-drawer.is-hidden {
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+    }
+
+    .spec-drawer h2 {
+      margin: 0 0 0.875rem 0;
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+    }
+
+    .spec-list {
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      row-gap: 0.55rem;
+      column-gap: 1rem;
+      font-size: var(--text-sm);
+    }
+
+    .spec-list dt {
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .spec-list dd {
+      margin: 0;
+      text-align: right;
+      font-weight: 500;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spec-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: 0.95rem 0;
+    }
+
+    .spec-note {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Bottom Dock: Non-button segmented controls for Finish, Camera View, and Turntable */
+    .dock {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      max-width: calc(100vw - 2rem);
+      padding: 0.7rem 1.1rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      backdrop-filter: blur(16px);
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .control-label {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-control);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 2px;
+    }
+
+    .segmented label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.7rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+      transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .segmented input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label:has(input:checked) {
+      background: var(--bg-control-active);
+      color: var(--text-inverse);
+    }
+
+    .swatch {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+
+    .swatch-steel { background: linear-gradient(135deg, #dce3ec, #8f9aa8); }
+    .swatch-brass { background: linear-gradient(135deg, #f0c975, #9a6e24); }
+    .swatch-pvd   { background: linear-gradient(135deg, #525b68, #191d24); }
+
+    /* Switch for Auto-Rotate */
+    .rotate-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-size: var(--text-sm);
+      color: var(--text-primary);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .rotate-switch input {
+      appearance: none;
+      width: 2.25rem;
+      height: 1.25rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border-subtle);
+      position: relative;
+      cursor: pointer;
+      transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rotate-switch input::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      background: var(--text-primary);
+      transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rotate-switch input:checked {
+      background: var(--accent-brass);
+      border-color: var(--accent-brass);
+    }
+
+    .rotate-switch input:checked::after {
+      transform: translateX(0.95rem);
+      background: #0b0e13;
+    }
+
+    /* Loading overlay */
+    .status-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      background: rgba(11, 14, 19, 0.92);
+      transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .status-overlay.is-done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .status-title {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .status-sub {
+      font-size: var(--text-sm);
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        padding: 0.85rem 1rem;
+      }
+      .brand h1 {
+        font-size: 1.05rem;
+      }
+      .brand-sub {
+        display: none;
+      }
+      .spec-toggle {
+        padding: 0.42rem 0.75rem;
+        white-space: nowrap;
+      }
+      .dock {
+        flex-wrap: wrap;
+        bottom: 0.75rem;
+        padding: 0.6rem 0.75rem;
+        gap: 0.55rem 0.85rem;
+      }
+      .control-label {
+        display: none;
+      }
+      .segmented label {
+        padding: 0.32rem 0.55rem;
+      }
+      .spec-drawer {
+        top: 3.85rem;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="viewport" aria-label="Interactive 3D CNC Keyring Viewport"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <h1>Volvo Rally 2026 CNC Keyring</h1>
+      <span class="brand-sub">Newcastle to Sydney · Volvo Club of Point Piper</span>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="spec-toggle" id="specToggle" aria-expanded="true" aria-controls="specDrawer">
+        CNC Specifications
+      </button>
+    </div>
+  </header>
+
+  <aside class="spec-drawer" id="specDrawer" aria-label="CNC Machining Specifications">
+    <h2>Solid Billet CAD Geometry</h2>
+    <dl class="spec-list">
+      <dt>Overall envelope</dt>
+      <dd>52.0 × 34.0 × 5.0 mm</dd>
+      <dt>Outer perimeter bevel</dt>
+      <dd>0.80 mm × 45° chamfer</dd>
+      <dt>Keyring through-hole</dt>
+      <dd>Ø5.50 mm countersunk</dd>
+      <dt>Recessed pocket depth</dt>
+      <dd>0.60 mm both sides</dd>
+      <dt>Raised milled relief</dt>
+      <dd>+0.55 mm sub-flush</dd>
+      <dt>Minimum internal fillet</dt>
+      <dd>R3.60 mm end-mill safe</dd>
+      <dt>Machining setup</dt>
+      <dd>3-axis CNC, zero overhangs</dd>
+      <dt>Included CAD files</dt>
+      <dd>STL, OBJ, GLB, BLEND, DXF</dd>
+    </dl>
+    <div class="spec-divider"></div>
+    <p class="spec-note">
+      Drag to orbit, scroll to zoom. Both Front (Sophie / Volvo / XXX-000) and Rear (Winner / Newcastle to Sydney Rally 2026 / Volvo Club of Point Piper) read cleanly left-to-right.
+    </p>
+  </aside>
+
+  <nav class="dock" aria-label="3D Inspector Controls">
+    <div class="control-group">
+      <span class="control-label">Finish</span>
+      <div class="segmented" role="radiogroup" aria-label="Metal Finish">
+        <label>
+          <input type="radio" name="finish" value="steel" checked />
+          <span class="swatch swatch-steel" aria-hidden="true"></span>
+          316L Steel
+        </label>
+        <label>
+          <input type="radio" name="finish" value="brass" />
+          <span class="swatch swatch-brass" aria-hidden="true"></span>
+          C360 Brass
+        </label>
+        <label>
+          <input type="radio" name="finish" value="pvd" />
+          <span class="swatch swatch-pvd" aria-hidden="true"></span>
+          Gunmetal PVD
+        </label>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">View</span>
+      <div class="segmented" role="radiogroup" aria-label="Camera View">
+        <label>
+          <input type="radio" name="view" value="front" checked />
+          Front
+        </label>
+        <label>
+          <input type="radio" name="view" value="rear" />
+          Rear
+        </label>
+        <label>
+          <input type="radio" name="view" value="edge" />
+          Edge 5.0 mm
+        </label>
+        <label>
+          <input type="radio" name="view" value="iso" />
+          3/4 Hero
+        </label>
+      </div>
+    </div>
+
+    <label class="rotate-switch">
+      <input type="checkbox" id="autoRotateToggle" checked />
+      Auto-spin
+    </label>
+  </nav>
+
+  <div class="status-overlay" id="statusOverlay" role="status">
+    <p class="status-title">Loading Solid CNC 3D Mesh</p>
+    <p class="status-sub" id="statusSub">Preparing Volvo_Rally_2026_Keyring_Web3D.glb</p>
+  </div>
+
+  <script>
+    (function () {
+      var specToggle = document.getElementById("specToggle");
+      var specDrawer = document.getElementById("specDrawer");
+      if (window.innerWidth < 960) {
+        specDrawer.classList.add("is-hidden");
+        specToggle.setAttribute("aria-expanded", "false");
+      }
+      specToggle.addEventListener("click", function () {
+        var hidden = specDrawer.classList.toggle("is-hidden");
+        specToggle.setAttribute("aria-expanded", String(!hidden));
+      });
+    })();
+  </script>
+
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const container = document.getElementById("viewport");
+    const statusOverlay = document.getElementById("statusOverlay");
+    const statusSub = document.getElementById("statusSub");
+    const autoRotateToggle = document.getElementById("autoRotateToggle");
+
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      autoRotateToggle.checked = false;
+    }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    scene.environmentIntensity = 0.85;
+
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 200);
+    camera.position.set(2.4, 1.4, 11.2);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.enablePan = false;
+    controls.minDistance = 5.5;
+    controls.maxDistance = 20.0;
+    controls.target.set(0, 0.7, 0);
+    controls.autoRotate = autoRotateToggle.checked;
+    controls.autoRotateSpeed = 1.65;
+
+    // Restrained studio lighting (key + cool rim + warm bevel accent)
+    const keyLight = new THREE.DirectionalLight(0xfff9f0, 1.8);
+    keyLight.position.set(-6, 8, 9);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xcbe2ff, 1.35);
+    rimLight.position.set(8, 5, -7);
+    scene.add(rimLight);
+
+    const fillLight = new THREE.DirectionalLight(0xeef4ff, 0.75);
+    fillLight.position.set(0, -6, 6);
+    scene.add(fillLight);
+
+    const FINISH_PRESETS = {
+      steel: {
+        metal: { color: 0xd0d6de, metalness: 0.96, roughness: 0.22 },
+        pocket: { color: 0x1a1f27, metalness: 0.84, roughness: 0.48 },
+        ring: { color: 0xdce1e8, metalness: 0.98, roughness: 0.14 },
+      },
+      brass: {
+        metal: { color: 0xdcb052, metalness: 0.96, roughness: 0.22 },
+        pocket: { color: 0x261c0c, metalness: 0.80, roughness: 0.50 },
+        ring: { color: 0xe6bf66, metalness: 0.98, roughness: 0.15 },
+      },
+      pvd: {
+        metal: { color: 0x4b5360, metalness: 0.94, roughness: 0.24 },
+        pocket: { color: 0x0d1015, metalness: 0.78, roughness: 0.52 },
+        ring: { color: 0x626b7a, metalness: 0.95, roughness: 0.18 },
+      },
+    };
+
+    const materialRefs = { metal: [], pocket: [], ring: [] };
+
+    function applyFinish(key) {
+      const preset = FINISH_PRESETS[key];
+      if (!preset) return;
+      for (const m of materialRefs.metal) {
+        m.color.setHex(preset.metal.color);
+        m.metalness = preset.metal.metalness;
+        m.roughness = preset.metal.roughness;
+      }
+      for (const m of materialRefs.pocket) {
+        m.color.setHex(preset.pocket.color);
+        m.metalness = preset.pocket.metalness;
+        m.roughness = preset.pocket.roughness;
+      }
+      for (const m of materialRefs.ring) {
+        m.color.setHex(preset.ring.color);
+        m.metalness = preset.ring.metalness;
+        m.roughness = preset.ring.roughness;
+      }
+    }
+
+    const VIEW_PRESETS = {
+      front: new THREE.Vector3(0.0, 0.7, 11.4),
+      rear: new THREE.Vector3(0.0, 0.7, -11.4),
+      edge: new THREE.Vector3(10.6, 1.3, 3.8),
+      iso: new THREE.Vector3(4.8, 2.2, 10.2),
+    };
+
+    let targetCamPos = null;
+
+    function snapView(viewKey) {
+      const dest = VIEW_PRESETS[viewKey];
+      if (!dest) return;
+      autoRotateToggle.checked = false;
+      controls.autoRotate = false;
+      if (prefersReducedMotion) {
+        camera.position.copy(dest);
+        controls.update();
+      } else {
+        targetCamPos = dest.clone();
+      }
+    }
+
+    document.querySelectorAll('input[name="finish"]').forEach((el) => {
+      el.addEventListener("change", (e) => applyFinish(e.target.value));
+    });
+
+    document.querySelectorAll('input[name="view"]').forEach((el) => {
+      el.addEventListener("change", (e) => snapView(e.target.value));
+    });
+
+    autoRotateToggle.addEventListener("change", () => {
+      controls.autoRotate = autoRotateToggle.checked;
+      if (controls.autoRotate) targetCamPos = null;
+    });
+
+    controls.addEventListener("start", () => {
+      targetCamPos = null;
+    });
+
+    const loader = new GLTFLoader();
+    loader.load(
+      "./Volvo_Rally_2026_Keyring_Web3D.glb",
+      (gltf) => {
+        const root = gltf.scene;
+        // Center model optically in viewport
+        const box = new THREE.Box3().setFromObject(root);
+        const center = box.getCenter(new THREE.Vector3());
+        root.position.sub(center);
+        root.position.y += 0.7;
+
+        root.traverse((obj) => {
+          if (!obj.isMesh) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          for (const m of mats) {
+            if (!m) continue;
+            const n = (m.name || "").toLowerCase();
+            if (n.includes("pocket")) {
+              materialRefs.pocket.push(m);
+            } else if (n.includes("ring")) {
+              materialRefs.ring.push(m);
+            } else {
+              materialRefs.metal.push(m);
+            }
+          }
+        });
+
+        scene.add(root);
+        applyFinish("steel");
+        statusOverlay.classList.add("is-done");
+      },
+      undefined,
+      (err) => {
+        console.error(err);
+        statusSub.textContent = "Unable to load 3D mesh over file://. Serve over HTTP or open the GitHub Pages preview.";
+      }
+    );
+
+    window.addEventListener("resize", () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      if (targetCamPos) {
+        camera.position.lerp(targetCamPos, 0.1);
+        if (camera.position.distanceTo(targetCamPos) < 0.04) {
+          camera.position.copy(targetCamPos);
+          targetCamPos = null;
+        }
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>
