@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carrying Tomorrow | Public Art Proposal &amp; Feasibility Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface-tint: #EFECE5;
+    --ink: #141A21;
+    --ink-muted: #4C5763;
+    --line: #DCD6CA;
+    --teal: #1A6B72;
+    --teal-soft: #E9F2F3;
+    --copper: #B86B35;
+    --copper-soft: #F7EFE7;
+    --serif: 'Instrument Serif', Georgia, Cambria, serif;
+    --sans: 'Plus Jakarta Sans', 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    --text-h2: clamp(2rem, 3.4vw, 2.85rem);
+    --text-body: 1.03rem;
+    --text-sm: 0.875rem;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  body { overflow-x: hidden; line-height: 1.6; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Header */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 40;
+    height: 72px;
+    padding: 0 clamp(20px, 4vw, 56px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #FFFFFF;
+    transition: background-color 220ms var(--ease), color 220ms var(--ease), border-color 220ms var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.scrolled {
+    background: rgba(247, 245, 240, 0.94);
+    backdrop-filter: blur(12px);
+    color: var(--ink);
+    border-bottom-color: var(--line);
+  }
+  .brand {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .nav-links a {
+    opacity: 0.88;
+    transition: opacity 160ms var(--ease);
+    white-space: nowrap;
+  }
+  .nav-links a:hover { opacity: 1; }
+
+  /* Full-Bleed Hero */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    background: #141A21;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+  }
+  .hero-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 42%;
+    transition: opacity 420ms var(--ease);
+  }
+  .hero-layer.night { opacity: 0; }
+  .hero.is-night .hero-layer.night { opacity: 1; }
+  .hero-top-veil {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 130px;
+    background: linear-gradient(to bottom, rgba(14,20,27,0.52), rgba(14,20,27,0));
+    pointer-events: none;
+  }
+  .hero-bottom-veil {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 44%;
+    background: linear-gradient(to top, rgba(14,20,27,0.90) 0%, rgba(14,20,27,0.58) 54%, rgba(14,20,27,0) 100%);
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 56px) clamp(36px, 5vh, 64px);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .hero-copy { max-width: 680px; color: #FFFFFF; }
+  .hero-copy h1 {
+    font-family: var(--serif);
+    font-size: clamp(3.4rem, 7vw, 6.2rem);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+    margin-bottom: 18px;
+  }
+  .hero-copy p {
+    font-size: 1.08rem;
+    color: rgba(244, 242, 237, 0.92);
+    max-width: 56ch;
+    margin-bottom: 24px;
+    line-height: 1.55;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    padding: 13px 24px;
+    transition: background-color 180ms var(--ease), transform 180ms var(--ease);
+  }
+  .btn-primary:hover { background: var(--surface-tint); transform: translateY(-1px); }
+
+  /* Segmented Controls */
+  .segmented {
+    display: inline-flex;
+    background: rgba(16, 23, 31, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(10px);
+    padding: 4px;
+  }
+  .segmented.light {
+    background: var(--surface-tint);
+    border: 1px solid var(--line);
+    backdrop-filter: none;
+  }
+  .seg-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 10px 18px;
+    cursor: pointer;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    white-space: nowrap;
+  }
+  .seg-btn[aria-pressed="true"] {
+    background: #FFFFFF;
+    color: var(--ink);
+  }
+  .segmented.light .seg-btn { color: var(--ink-muted); }
+  .segmented.light .seg-btn[aria-pressed="true"] {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+
+  /* Layout Containers */
+  .section {
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: clamp(64px, 8vw, 112px) clamp(20px, 4vw, 56px);
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 84px;
+  }
+  .section:last-of-type { border-bottom: none; }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 42px;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-size: var(--text-h2);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 24ch;
+  }
+  .sec-intro {
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+    max-width: 56ch;
+  }
+
+  /* Materiality Asymmetric Split */
+  .mat-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 44px;
+    align-items: start;
+  }
+  .mat-figure {
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+  .mat-figure figcaption {
+    padding: 16px 20px;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    border-top: 1px solid var(--line);
+  }
+  .spec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .spec-row {
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .spec-row:first-child { padding-top: 0; border-top: none; }
+  .spec-row-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .spec-row h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .spec-mass {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--teal);
+  }
+  .spec-row p {
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+  }
+  .dim-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .dim-item strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .dim-item span {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+
+  /* Engineering Cutaway Explorer */
+  .eng-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .cutaway-stage {
+    position: relative;
+    background: #F6F5F0;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .cutaway-stage img { width: 100%; height: auto; }
+  .pin-btn {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: var(--ink);
+    color: #FFFFFF;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(20,26,33,0.28);
+    transition: transform 160ms var(--ease), background-color 160ms var(--ease);
+  }
+  .pin-btn:hover { transform: translate(-50%, -50%) scale(1.1); }
+  .pin-btn.active { background: var(--teal); transform: translate(-50%, -50%) scale(1.16); }
+  .eng-detail {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 28px;
+  }
+  .eng-detail h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+  .eng-detail p {
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+  .eng-meta {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: var(--text-sm);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .eng-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 24px;
+  }
+  .eng-table td {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text-sm);
+  }
+  .eng-table td:last-child { text-align: right; font-weight: 700; color: var(--ink); }
+
+  /* 6-Stage Sanitization Stepper */
+  .stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    margin-bottom: 24px;
+  }
+  .stage-tab {
+    appearance: none;
+    border: none;
+    border-right: 1px solid var(--line);
+    background: transparent;
+    padding: 18px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
+  }
+  .stage-tab:last-child { border-right: none; }
+  .stage-tab span {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .stage-tab strong {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .stage-tab.active {
+    background: var(--ink);
+    color: #FFFFFF;
+  }
+  .stage-tab.active span { color: rgba(255,255,255,0.72); }
+  .stage-tab.active strong { color: #FFFFFF; }
+  .stage-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 36px;
+    align-items: start;
+  }
+  .stage-panel h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .stage-panel p {
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+    max-width: 60ch;
+  }
+  .stage-specs {
+    border-left: 3px solid var(--teal);
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .stage-spec-item span {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .stage-spec-item strong {
+    font-size: var(--text-body);
+    color: var(--ink);
+  }
+
+  /* OHS Section */
+  .ohs-panel {
+    margin-top: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 40px;
+  }
+  .ohs-item h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .ohs-item p {
+    font-size: var(--text-body);
+    color: var(--ink-muted);
+  }
+
+  /* Budget & Timeline */
+  .budget-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .budget-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 30px;
+  }
+  .budget-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--ink);
+    margin-bottom: 16px;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .budget-total {
+    font-family: var(--serif);
+    font-size: 2.4rem;
+    color: var(--teal);
+  }
+  .budget-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .budget-table td {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .b-name { font-size: var(--text-body); font-weight: 700; color: var(--ink); }
+  .b-desc { font-size: var(--text-sm); color: var(--ink-muted); margin-top: 3px; }
+  .b-amt { text-align: right; font-size: var(--text-body); font-weight: 700; white-space: nowrap; padding-left: 16px; }
+  .b-bar { height: 4px; background: var(--surface-tint); margin-top: 8px; }
+  .b-fill { height: 4px; background: var(--teal); transition: width 240ms var(--ease); }
+
+  .timeline-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 30px;
+  }
+  .timeline-box h3 {
+    font-size: var(--text-body);
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+  .tl-row {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tl-row:last-child { border-bottom: none; }
+  .tl-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .tl-track {
+    position: relative;
+    height: 10px;
+    background: var(--surface-tint);
+  }
+  .tl-bar {
+    position: absolute;
+    top: 0; bottom: 0;
+    background: var(--copper);
+    transition: left 240ms var(--ease), width 240ms var(--ease);
+  }
+
+  /* Footer */
+  .site-footer {
+    background: var(--ink);
+    color: #F4F2ED;
+    padding: 56px clamp(20px, 4vw, 56px);
+  }
+  .footer-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+  .footer-inner h2 { color: #FFFFFF; max-width: 28ch; }
+  .footer-inner p { color: rgba(244, 242, 237, 0.78); margin-top: 10px; max-width: 58ch; font-size: var(--text-body); }
+
+  @media (max-width: 960px) {
+    .nav-links { display: none; }
+    .mat-grid, .eng-grid, .stage-panel, .ohs-panel, .budget-layout { grid-template-columns: 1fr; }
+    .stage-tabs { grid-template-columns: repeat(2, 1fr); }
+    .stage-tab { border-bottom: 1px solid var(--line); }
+    .dim-strip { grid-template-columns: repeat(2, 1fr); }
+    .segmented { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .seg-btn { white-space: normal; text-align: center; padding: 10px 10px; font-size: 0.8125rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <a href="#top" class="brand">Carrying Tomorrow</a>
+  <nav class="nav-links" aria-label="Primary navigation">
+    <a href="#materiality">Materiality</a>
+    <a href="#engineering">Engineering</a>
+    <a href="#sanitization">Sanitization</a>
+    <a href="#safety">Safety</a>
+    <a href="#budget">Budget &amp; Schedule</a>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <img class="hero-layer day" src="img/hero_plaza_day.jpg" alt="Carrying Tomorrow 5.4 meter reclaimed waste public sculpture in golden hour daylight">
+  <img class="hero-layer night" src="img/plaza_twilight.jpg" alt="Carrying Tomorrow illuminated with internal solar LEDs at blue hour twilight">
+  <div class="hero-top-veil"></div>
+  <div class="hero-bottom-veil"></div>
+
+  <div class="hero-content">
+    <div class="hero-copy">
+      <h1>Carrying Tomorrow</h1>
+      <p>A 5.4-meter civic landmark built from 145,000 sanitized roadside waste units, engineered for Canadian winters and permanent public stewardship.</p>
+      <a class="btn-primary" href="#engineering">Explore structural blueprint</a>
+    </div>
+    <div class="segmented" role="group" aria-label="Lighting mode">
+      <button class="seg-btn" id="btnDay" type="button" aria-pressed="true">Daylight plaza</button>
+      <button class="seg-btn" id="btnNight" type="button" aria-pressed="false">Blue-hour solar LED</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="materiality">
+  <div class="sec-head">
+    <h2>Roadside litter elevated into permanent civic architecture</h2>
+    <p class="sec-intro">Both the 3.2-meter Earth globe and all seven diverse child figures, including a child in a wheelchair, are clad entirely in color-sorted, laboratory-sanitized regional waste locked under marine UV clear coat.</p>
+  </div>
+
+  <div class="mat-grid">
+    <figure class="mat-figure">
+      <img src="img/material_macro.jpg" alt="Extreme macro photograph of sanitized PET bottle caps and hammered aluminum cans over 316L stainless wire mesh">
+      <figcaption>Forensic surface cutaway: sanitized cobalt and emerald PET bottle caps meet deburred reclaimed aluminum facets riveted to 316L stainless welded wire mesh over galvanized steel struts.</figcaption>
+    </figure>
+
+    <div>
+      <div class="spec-list">
+        <div class="spec-row">
+          <div class="spec-row-head">
+            <h3>Ocean mosaic skin</h3>
+            <span class="spec-mass">210 kg reclaimed PET &amp; HDPE</span>
+          </div>
+          <p>Translucent cobalt, teal, and emerald bottle caps and trimmed beverage shards allow warm internal solar-LED light to glow like architectural stained glass after dusk.</p>
+        </div>
+        <div class="spec-row">
+          <div class="spec-row-head">
+            <h3>Continental relief facets</h3>
+            <span class="spec-mass">195 kg reclaimed aluminum &amp; tin</span>
+          </div>
+          <p>Pressed amber, ochre, and copper beverage cans plus salvaged road-sign aluminum are mechanically tumbled and filed to smooth edges prior to marine epoxy encapsulation.</p>
+        </div>
+        <div class="spec-row">
+          <div class="spec-row-head">
+            <h3>Seven diverse children</h3>
+            <span class="spec-mass">315 kg layered metal &amp; polymer</span>
+          </div>
+          <p>Representing global ethnicities, genders, and mobility with a wheelchair figure at the front right, sculpted in galvanized wire, brushed aluminum strips, and upcycled polymer tiles.</p>
+        </div>
+      </div>
+
+      <div class="dim-strip">
+        <div class="dim-item"><strong>5.40 m</strong><span>Total height</span></div>
+        <div class="dim-item"><strong>3.20 m</strong><span>Globe diameter</span></div>
+        <div class="dim-item"><strong>5.60 m</strong><span>ADA plinth</span></div>
+        <div class="dim-item"><strong>145,000</strong><span>Litter units</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="engineering">
+  <div class="sec-head">
+    <h2>Engineered for Canadian wind, snow, and freeze-thaw</h2>
+    <p class="sec-intro">Select any numbered point on the isometric cutaway to inspect how loads transfer strictly through the galvanized steel and 316L stainless core while keeping reclaimed waste 100% non-structural.</p>
+  </div>
+
+  <div class="eng-grid">
+    <div class="cutaway-stage">
+      <img src="img/engineering_cutaway.jpg" alt="Architectural isometric structural cutaway of Carrying Tomorrow">
+      <button class="pin-btn active" type="button" data-pin="1" style="left:58%; top:24%;" aria-label="Inspect geodesic steel sphere">1</button>
+      <button class="pin-btn" type="button" data-pin="2" style="left:61%; top:37%;" aria-label="Inspect modular crane flanges">2</button>
+      <button class="pin-btn" type="button" data-pin="3" style="left:51%; top:48%;" aria-label="Inspect 316L load-transfer collar">3</button>
+      <button class="pin-btn" type="button" data-pin="4" style="left:64%; top:55%;" aria-label="Inspect tubular child armatures">4</button>
+      <button class="pin-btn" type="button" data-pin="5" style="left:53%; top:78%;" aria-label="Inspect anchor baseplate">5</button>
+      <button class="pin-btn" type="button" data-pin="6" style="left:62%; top:86%;" aria-label="Inspect concrete spread footing">6</button>
+    </div>
+
+    <div>
+      <div class="eng-detail" id="engDetail">
+        <h3 id="engTitle">Geodesic ASTM A500 galvanized steel sphere</h3>
+        <p id="engBody">A 3.0-meter triangulated tubular HSS cage resists 145 km/h wind gusts and 2.8 kPa wet snow accumulation while housing the accessible 24V IP67 solar-LED lighting ring inside a ventilated cavity.</p>
+        <div class="eng-meta" id="engMeta">Standard: CSA S16 steel frame · 2.5x structural safety factor</div>
+      </div>
+
+      <table class="eng-table" aria-label="Structural performance ratings">
+        <tr><td>Design gust wind load (1-in-50 yr NBCC)</td><td>145 km/h</td></tr>
+        <tr><td>Combined ice and wet snow envelope</td><td>2.8 kPa</td></tr>
+        <tr><td>Freeze-thaw thermal tolerance</td><td>&minus;35&deg;C to +40&deg;C</td></tr>
+        <tr><td>Total above-grade sculpture mass</td><td>1,420 kg</td></tr>
+        <tr><td>Surface edge safety &amp; climb prevention</td><td>R &ge; 1.5 mm, smooth below 2.2 m</td></tr>
+        <tr><td>Municipal permitting deliverable</td><td>P.Eng stamped FEA &amp; footing set</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sanitization">
+  <div class="sec-head">
+    <h2>Six-stage sanitization and UV stabilization pipeline</h2>
+    <p class="sec-intro">Every reclaimed roadside and woodland component passes six verifiable processing gates to guarantee zero odor, zero pests, zero toxic leachate, and a 15-year outdoor service life.</p>
+  </div>
+
+  <div class="stage-tabs" role="tablist" aria-label="Sanitization stages">
+    <button class="stage-tab active" type="button" role="tab" data-stage="0" aria-selected="true"><span>Stage 1</span><strong>Field triage &amp; hazmat reject</strong></button>
+    <button class="stage-tab" type="button" role="tab" data-stage="1" aria-selected="false"><span>Stage 2</span><strong>Polymer &amp; metal sorting</strong></button>
+    <button class="stage-tab" type="button" role="tab" data-stage="2" aria-selected="false"><span>Stage 3</span><strong>65&deg;C alkaline degrease</strong></button>
+    <button class="stage-tab" type="button" role="tab" data-stage="3" aria-selected="false"><span>Stage 4</span><strong>Disinfection &amp; 70&deg;C kill</strong></button>
+    <button class="stage-tab" type="button" role="tab" data-stage="4" aria-selected="false"><span>Stage 5</span><strong>Ozone &amp; carbon deodorize</strong></button>
+    <button class="stage-tab" type="button" role="tab" data-stage="5" aria-selected="false"><span>Stage 6</span><strong>HALS UV &amp; epoxy seal</strong></button>
+  </div>
+
+  <div class="stage-panel" id="stagePanel">
+    <div>
+      <h3 id="stTitle">Field triage and immediate hazmat rejection</h3>
+      <p id="stDesc">Collection leads screen every bin on site, immediately rejecting sharps, medical waste, asbestos fragments, batteries, pressurized aerosols, and petroleum-soaked debris so only stable inorganic waste enters studio intake.</p>
+    </div>
+    <div class="stage-specs">
+      <div class="stage-spec-item"><span>Operating parameters</span><strong id="stParam">100% visual + grabber screening at depot</strong></div>
+      <div class="stage-spec-item"><span>Mandatory quality gate</span><strong id="stGate">Zero hazardous or biodegradable intake</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="safety">
+  <div class="sec-head">
+    <h2>Occupational health and volunteer safety controls</h2>
+    <div class="segmented light" role="group" aria-label="Safety protocol view">
+      <button class="seg-btn" id="btnOhsField" type="button" aria-pressed="true">Field collection (CCOHS)</button>
+      <button class="seg-btn" id="btnOhsStudio" type="button" aria-pressed="false">Studio fabrication (OSHA / WHMIS)</button>
+    </div>
+  </div>
+
+  <div class="ohs-panel" id="ohsPanel"></div>
+</section>
+
+<section class="section" id="budget">
+  <div class="sec-head">
+    <h2>Transparent Canadian budget and phased timeline</h2>
+    <div class="segmented light" role="group" aria-label="Sculpture scale tier">
+      <button class="seg-btn" id="btnTierFlagship" type="button" aria-pressed="true">5.4 m Civic Flagship</button>
+      <button class="seg-btn" id="btnTierPark" type="button" aria-pressed="false">3.6 m Community Park</button>
+    </div>
+  </div>
+
+  <div class="budget-layout">
+    <div class="budget-box">
+      <div class="budget-top">
+        <div>
+          <h3 id="tierHeading" style="font-size:1.1rem; font-weight:700;">Flagship Civic Edition (5.4 m · 7 Figures · 145k Units)</h3>
+        </div>
+        <div class="budget-total" id="tierTotal">$148,500 CAD</div>
+      </div>
+      <table class="budget-table" id="budgetRows"></table>
+    </div>
+
+    <div class="timeline-box">
+      <h3 id="tlHeading">20-week phased fabrication schedule</h3>
+      <div id="tlRows"></div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <h2>Ready for municipal grant submission and council review</h2>
+      <p>Download the complete multi-page landscape proposal blueprint for committee packets, or request site-specific dimension adjustments and P.Eng coordination.</p>
+    </div>
+    <a class="btn-primary" href="Carrying_Tomorrow_Proposal_Feasibility_Plan.pdf" download>Download Pitch PDF Blueprint</a>
+  </div>
+</footer>
+
+<script>
+  // Header scroll separation
+  const header = document.getElementById('siteHeader');
+  const syncHeader = () => header.classList.toggle('scrolled', window.scrollY > 48);
+  window.addEventListener('scroll', syncHeader, { passive: true });
+  syncHeader();
+
+  // Day / Twilight hero toggle
+  const hero = document.getElementById('top');
+  const btnDay = document.getElementById('btnDay');
+  const btnNight = document.getElementById('btnNight');
+  function setLighting(night) {
+    hero.classList.toggle('is-night', night);
+    btnDay.setAttribute('aria-pressed', String(!night));
+    btnNight.setAttribute('aria-pressed', String(night));
+  }
+  btnDay.addEventListener('click', () => setLighting(false));
+  btnNight.addEventListener('click', () => setLighting(true));
+
+  // Engineering Cutaway Pins
+  const PINS = {
+    1: {
+      title: 'Geodesic ASTM A500 galvanized steel sphere',
+      body: 'A 3.0-meter triangulated tubular HSS cage resists 145 km/h wind gusts and 2.8 kPa wet snow accumulation while housing the accessible 24V IP67 solar-LED lighting ring inside a ventilated cavity.',
+      meta: 'Standard: CSA S16 steel frame · 2.5x structural safety factor'
+    },
+    2: {
+      title: 'Modular 6-section bolted rigging flanges',
+      body: 'Precision-drilled flange hubs divide the globe into six cratable segments that ship on standard flatbed trucks and assemble on site via rated crane pick points.',
+      meta: 'Transport: Standard municipal flatbed · 1-day crane assembly'
+    },
+    3: {
+      title: 'Machined 316L stainless load-transfer collar',
+      body: 'A central marine-grade stainless distribution ring channels dead weight and lateral wind shear evenly from the geodesic sphere into all seven raised child armatures.',
+      meta: 'Isolation: EPDM & nylon washers eliminate galvanic corrosion'
+    },
+    4: {
+      title: 'Schedule-40 316L tubular child armatures',
+      body: 'Continuous internal stainless pipe skeletons run from the upper transfer collar through each child figure and the wheelchair frame directly into welded baseplate gussets.',
+      meta: 'Cladding: 1.6 mm 316L welded wire mesh riveted at 150 mm O.C.'
+    },
+    5: {
+      title: 'Bolted 25 mm galvanized anchor baseplate',
+      body: 'A recessed circular steel ring plate with radial gusset stiffeners sits concealed inside the stepped pale limestone plinth and locks to 16 M24 stainless anchor studs.',
+      meta: 'Serviceability: Recessed tamper-proof hardware & plinth weep ports'
+    },
+    6: {
+      title: 'Reinforced concrete spread footing',
+      body: 'A 5.6 m diameter, 1.2 m deep 32 MPa air-entrained spread footing extends below Canadian frost lines with dual rebar mats and embedded J-bolts to prevent overturning.',
+      meta: 'Permitting: Sized for licensed Canadian P.Eng geotechnical review'
+    }
+  };
+  document.querySelectorAll('.pin-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pin-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = PINS[btn.dataset.pin];
+      document.getElementById('engTitle').textContent = d.title;
+      document.getElementById('engBody').textContent = d.body;
+      document.getElementById('engMeta').textContent = d.meta;
+    });
+  });
+
+  // 6-Stage Sanitization Stepper
+  const STAGES = [
+    {
+      title: 'Field triage and immediate hazmat rejection',
+      desc: 'Collection leads screen every bin on site, immediately rejecting sharps, medical waste, asbestos fragments, batteries, pressurized aerosols, and petroleum-soaked debris so only stable inorganic waste enters studio intake.',
+      param: '100% visual + 90 cm grabber screening at depot',
+      gate: 'Zero hazardous or biodegradable intake'
+    },
+    {
+      title: 'Polymer resin and alloy color sorting',
+      desc: 'Sanitization technicians separate UV-resilient HDPE and PET plastics alongside aluminum and tin alloys by resin code and color palette, stripping all paper labels, adhesives, and organic films.',
+      param: 'Sorted into ocean blues, continental ochres, and figure metals',
+      gate: 'Pure inert polymer and metal batches'
+    },
+    {
+      title: 'Hot 65°C alkaline degrease and pressure wash',
+      desc: 'Materials cycle through a heated biodegradable sodium carbonate bath followed by a 1,800 PSI closed-loop wash to strip road tar, automotive oils, and woodland soil. Washwater passes through an oil and sediment trap.',
+      param: '65°C sodium carbonate bath · 1,800 PSI closed loop',
+      gate: 'Oil-free surface tension adhesion pass'
+    },
+    {
+      title: 'Health Canada DIN disinfection and 70°C thermal kill',
+      desc: 'Batches undergo a 15-minute Health Canada DIN quaternary ammonium and 10% sodium hypochlorite immersion, triple fresh-water rinse, and 60-minute forced-air kiln dry at 70°C to eradicate all spores, bacteria, and insect larvae.',
+      param: '15 min chemical soak · 60 min @ 70°C kiln dry',
+      gate: 'ATP swab hygiene & 100% pest-free log'
+    },
+    {
+      title: 'Sealed ozone oxidation and carbon deodorizing',
+      desc: 'Dried plastics and metals spend 4 hours inside a locked ozone oxidation chamber vented through activated carbon scrubbers, permanently neutralizing volatile odor molecules absorbed during outdoor exposure.',
+      param: '4-hour sealed ozone cycle + carbon exhaust filter',
+      gate: 'Zero-odor blind sensory inspection pass'
+    },
+    {
+      title: 'Dual-coat marine epoxy and HALS UV encapsulation',
+      desc: 'Assembled mosaic panels receive a low-VOC two-part clear marine epoxy seal followed by two coats of aliphatic HALS UV-inhibited satin polyurethane, locking color vibrancy and blocking microplastic shedding.',
+      param: 'Low-VOC epoxy base + 2 coats aliphatic HALS urethane',
+      gate: '3,000-hour QUV weathering & 15+ yr outdoor spec'
+    }
+  ];
+  document.querySelectorAll('.stage-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.stage-tab').forEach(t => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      const s = STAGES[Number(tab.dataset.stage)];
+      document.getElementById('stTitle').textContent = s.title;
+      document.getElementById('stDesc').textContent = s.desc;
+      document.getElementById('stParam').textContent = s.param;
+      document.getElementById('stGate').textContent = s.gate;
+    });
+  });
+
+  // OHS Switcher
+  const OHS = {
+    field: [
+      { h: 'Mandatory field PPE', p: 'ANSI/ISEA 105 Level A4 cut and puncture-resistant gloves, 90 cm steel grabber tongs for zero bare-hand contact, CSA Class 2 high-visibility vests, closed puncture-proof footwear, and ANSI Z87.1 eyewear.' },
+      { h: 'Sharps and hazmat exclusion', p: 'Rigid CSA-approved biohazard sharps bins accompany every route leader under a strict Do Not Touch, Flag and Report rule for needles, chemical jugs, automotive fluids, and broken glass.' },
+      { h: 'Site governance and buddy pairs', p: 'Mandatory 15-minute pre-shift safety briefing, 2-person buddy teams, roadside safety cones, tetanus-currency guidance, and logged municipal participant waivers.' },
+      { h: 'Strict youth participation boundary', p: 'School and youth volunteers participate exclusively in pre-cleared daylight park sweeps using grabbers and in post-Stage-5 fully sanitized color-sorting workshops.' }
+    ],
+    studio: [
+      { h: 'Ventilation and respiratory protection', p: '500 CFM Local Exhaust Ventilation (LEV) curing booth paired with fit-tested NIOSH half-mask respirators using P100 particulate and Organic Vapor cartridges during resin work and grinding.' },
+      { h: 'Chemical and emergency readiness', p: 'ANSI Z358.1 emergency eyewash and shower within 10 seconds, wall-mounted WHMIS 2015 SDS binder, nitrile chemical gauntlets, and spark curtains around all TIG welding bays.' },
+      { h: 'Air quality and mechanical edge safety', p: 'Continuous VOC air monitoring kept below 25 ppm, wet-grinding dust suppression, and mechanical tumbler deburring of all cut aluminum edges before artist handling.' },
+      { h: 'Greywater and hazardous reject manifest', p: 'Closed-loop washwater routes through an oil and sediment interceptor prior to compliant drain release; rejected hazmat items transfer under manifest to licensed municipal depots.' }
+    ]
+  };
+  const btnOhsField = document.getElementById('btnOhsField');
+  const btnOhsStudio = document.getElementById('btnOhsStudio');
+  function renderOhs(mode) {
+    btnOhsField.setAttribute('aria-pressed', String(mode === 'field'));
+    btnOhsStudio.setAttribute('aria-pressed', String(mode === 'studio'));
+    document.getElementById('ohsPanel').innerHTML = OHS[mode]
+      .map(i => `<div class="ohs-item"><h3>${i.h}</h3><p>${i.p}</p></div>`).join('');
+  }
+  btnOhsField.addEventListener('click', () => renderOhs('field'));
+  btnOhsStudio.addEventListener('click', () => renderOhs('studio'));
+  renderOhs('field');
+
+  // Budget & Timeline Tier Switcher
+  const TIERS = {
+    flagship: {
+      heading: 'Flagship Civic Edition (5.4 m · 7 Figures · 145,000 Units · 1,420 kg)',
+      total: '$148,500 CAD',
+      tlHeading: '20-week phased fabrication schedule',
+      items: [
+        { n: 'Structural engineering, FEA & P.Eng stamp', d: 'CSA S16 wind/snow calculations, stamped footing drawings & municipal permit package.', a: '$16,500', p: 11.1 },
+        { n: 'Waste collection, 6-stage sanitization & OHS', d: '4 community drives, ANSI A4 PPE kits, alkaline wash, kiln/ozone lab & greywater disposal.', a: '$18,200', p: 12.3 },
+        { n: 'Internal steel armature & concrete footing', d: 'ASTM A500 galv. geodesic cage, Sch-40 316L child frames, 25 mm baseplate & spread footing.', a: '$44,800', p: 30.2 },
+        { n: 'Reclaimed cladding, UV resins & solar LED', d: '145k mosaic fabrication, 316L wire mesh, dual marine epoxy + HALS urethane & 24V IP67 LED.', a: '$42,500', p: 28.6 },
+        { n: 'Crane rigging, freight, plaque & 10% reserve', d: 'Modular flatbed delivery, 25-ton crane install, ADA plaque & 10% municipal contingency.', a: '$26,500', p: 17.8 }
+      ],
+      phases: [
+        { l: 'Phase 1: P.Eng stamp & permits', w: 'Weeks 1 to 4', left: 0, width: 20 },
+        { l: 'Phase 2: Cleanup drives & 6-stage wash', w: 'Weeks 3 to 7', left: 10, width: 25 },
+        { l: 'Phase 3: Geodesic & 316L steel armature', w: 'Weeks 6 to 12', left: 25, width: 35 },
+        { l: 'Phase 4: Mosaic cladding, UV seal & LED', w: 'Weeks 11 to 17', left: 50, width: 35 },
+        { l: 'Phase 5: Footing cure, crane rig & unveil', w: 'Weeks 18 to 20', left: 82, width: 18 }
+      ]
+    },
+    park: {
+      heading: 'Community Park Edition (3.6 m · 5 Figures · 65,000 Units · 680 kg)',
+      total: '$78,000 CAD',
+      tlHeading: '14-week compact fabrication schedule',
+      items: [
+        { n: 'Structural engineering & P.Eng stamp', d: 'CSA S16 compact wind/snow review, stamped shallow footing & park permit package.', a: '$9,800', p: 12.6 },
+        { n: 'Waste collection, sanitization & OHS', d: '2 community cleanup drives, PPE kits, 6-stage thermal/ozone sanitization & lab QA.', a: '$10,400', p: 13.3 },
+        { n: 'Internal steel armature & park footing', d: '2.1 m galv. geodesic frame, 5 internal 316L figures, baseplate & concrete pad.', a: '$23,500', p: 30.1 },
+        { n: 'Reclaimed cladding, UV resins & solar LED', d: '65k mosaic fabrication, 316L mesh, marine epoxy + HALS UV clear coat & solar LED core.', a: '$21,800', p: 28.0 },
+        { n: 'Transport, boom lift, plaque & 10% reserve', d: 'Regional delivery, boom-truck installation, interpretive plaque & contingency reserve.', a: '$12,500', p: 16.0 }
+      ],
+      phases: [
+        { l: 'Phase 1: P.Eng stamp & park permit', w: 'Weeks 1 to 3', left: 0, width: 21 },
+        { l: 'Phase 2: Cleanup drives & 6-stage wash', w: 'Weeks 2 to 5', left: 10, width: 26 },
+        { l: 'Phase 3: Steel geodesic & 316L frames', w: 'Weeks 4 to 8', left: 26, width: 32 },
+        { l: 'Phase 4: Mosaic cladding & UV clear coat', w: 'Weeks 8 to 12', left: 52, width: 32 },
+        { l: 'Phase 5: Pad install & community unveil', w: 'Weeks 12 to 14', left: 82, width: 18 }
+      ]
+    }
+  };
+  const btnFlag = document.getElementById('btnTierFlagship');
+  const btnPark = document.getElementById('btnTierPark');
+  function renderTier(key) {
+    btnFlag.setAttribute('aria-pressed', String(key === 'flagship'));
+    btnPark.setAttribute('aria-pressed', String(key === 'park'));
+    const t = TIERS[key];
+    document.getElementById('tierHeading').textContent = t.heading;
+    document.getElementById('tierTotal').textContent = t.total;
+    document.getElementById('tlHeading').textContent = t.tlHeading;
+    document.getElementById('budgetRows').innerHTML = t.items.map(i => `
+      <tr>
+        <td>
+          <div class="b-name">${i.n}</div>
+          <div class="b-desc">${i.d}</div>
+          <div class="b-bar"><div class="b-fill" style="width:${i.p}%;"></div></div>
+        </td>
+        <td class="b-amt">${i.a}</td>
+      </tr>
+    `).join('');
+    document.getElementById('tlRows').innerHTML = t.phases.map(p => `
+      <div class="tl-row">
+        <div class="tl-top"><span>${p.l}</span><span style="color:var(--teal);">${p.w}</span></div>
+        <div class="tl-track"><div class="tl-bar" style="left:${p.left}%; width:${p.width}%;"></div></div>
+      </div>
+    `).join('');
+  }
+  btnFlag.addEventListener('click', () => renderTier('flagship'));
+  btnPark.addEventListener('click', () => renderTier('park'));
+  renderTier('flagship');
+</script>
+</body>
+</html>
