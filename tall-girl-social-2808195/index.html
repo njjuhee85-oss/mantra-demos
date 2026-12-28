@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tall Edit | Monthly Social Content Preview Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-row">
+      <a class="brand-mark" href="#top">The Tall <span>Edit</span></a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#carousel">Carousel preview</a></li>
+          <li><a href="#pillars">Content pillars</a></li>
+          <li><a href="#fit-helper">Inseam helper</a></li>
+          <li><a href="#calendar">30-day plan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <h1>Scroll-stopping stories for <span class="accent-word">tall women</span> everywhere.</h1>
+        <p class="hero-sub">Ready-to-post Instagram and Facebook content turning everyday tall-girl struggles, laughs, and fit wins into loyal community engagement.</p>
+        <a class="btn-primary" href="#carousel">Preview live carousel</a>
+      </div>
+    </section>
+
+    <section class="stage-section" id="carousel">
+      <div class="wrap">
+        <div class="carousel-stage">
+          <div class="phone-column">
+            <div class="phone-shell" aria-label="Interactive Instagram carousel preview">
+              <div class="phone-screen">
+                <div class="ig-top">
+                  <div class="ig-account">
+                    <div class="ig-avatar" aria-hidden="true">T</div>
+                    <div class="ig-handle">thetalledit.community</div>
+                  </div>
+                  <div class="ig-slide-count" id="slideCounter">1 / 5</div>
+                </div>
+
+                <div class="ig-viewport">
+                  <div class="ig-track" id="igTrack">
+                    <div class="ig-slide"><img src="assets/post_01_jeans_hook.jpg" alt="Tall woman laughing at too-short regular denim jeans" /></div>
+                    <div class="ig-slide"><img src="assets/post_02_top_shelf_hero.jpg" alt="Tall woman effortlessly helping reach the top grocery shelf" /></div>
+                    <div class="ig-slide"><img src="assets/post_03_heels_triumph.jpg" alt="Confident tall woman striding down a sunlit avenue in block heels" /></div>
+                    <div class="ig-slide"><img src="assets/post_04_group_photo_crouch.jpg" alt="Tall woman doing the playful group photo knee crouch with best friends" /></div>
+                    <div class="ig-slide"><img src="assets/post_05_inseam_cheatsheet.jpg" alt="The 60-second inseam formula flatlay guide on sunlit linen" /></div>
+                  </div>
+                  <button class="ig-nav-arrow prev" id="prevBtn" type="button" aria-label="Previous post">&#8249;</button>
+                  <button class="ig-nav-arrow next" id="nextBtn" type="button" aria-label="Next post">&#8250;</button>
+                </div>
+
+                <div class="ig-actions">
+                  <div class="ig-icon-row">
+                    <button class="icon-btn" id="likeBtn" type="button" aria-label="Like post" aria-pressed="false">
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </button>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                  </div>
+                  <div class="ig-dots" id="igDots" aria-label="Slide indicators"></div>
+                  <button class="icon-btn" id="saveBtn" type="button" aria-label="Save post" aria-pressed="false">
+                    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="thumb-strip" id="thumbStrip" role="list" aria-label="Select post">
+              <button class="thumb-btn active" type="button" data-idx="0" aria-label="Post 1: Full Length On Whom"><img src="assets/post_01_jeans_hook.jpg" alt="" /></button>
+              <button class="thumb-btn" type="button" data-idx="1" aria-label="Post 2: The Top-Shelf Superpower"><img src="assets/post_02_top_shelf_hero.jpg" alt="" /></button>
+              <button class="thumb-btn" type="button" data-idx="2" aria-label="Post 3: Wear the Heels Anyway"><img src="assets/post_03_heels_triumph.jpg" alt="" /></button>
+              <button class="thumb-btn" type="button" data-idx="3" aria-label="Post 4: The Group Photo Crouch"><img src="assets/post_04_group_photo_crouch.jpg" alt="" /></button>
+              <button class="thumb-btn" type="button" data-idx="4" aria-label="Post 5: The 60-Second Inseam Formula"><img src="assets/post_05_inseam_cheatsheet.jpg" alt="" /></button>
+            </div>
+          </div>
+
+          <div class="inspector">
+            <h2 id="postTitle">&ldquo;Full Length.&rdquo; On Whom?</h2>
+            <p class="meta-line" id="postMeta">Struggles &amp; humor | Best slot: Tuesday 11:00 AM | Format: 1080x1350 (4:5)</p>
+
+            <div class="segmented" role="tablist" aria-label="Caption platform">
+              <button role="tab" type="button" id="tabIg" aria-selected="true" data-platform="ig">Instagram caption</button>
+              <button role="tab" type="button" id="tabFb" aria-selected="false" data-platform="fb">Facebook discussion</button>
+            </div>
+
+            <div class="caption-box">
+              <p class="caption-text" id="captionText"></p>
+              <p class="hashtag-line" id="hashtagLine"></p>
+            </div>
+
+            <div class="inspector-foot">
+              <div class="engagement-note" id="engagementGoal"><strong>Primary driver:</strong> High friend-tagging &amp; comment velocity</div>
+              <button class="btn-primary" type="button" id="copyBtn">Copy ready-to-post caption</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="pillars">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Four repeatable weekly content pillars</h2>
+          <p>Every week blends humor, confidence, practical sizing help, and open community conversation so your feed stays lively month after month.</p>
+        </div>
+
+        <div class="pillar-tabs" role="tablist" aria-label="Content pillars">
+          <button class="pillar-tab" role="tab" type="button" aria-selected="true" data-pillar="0">Struggles &amp; humor</button>
+          <button class="pillar-tab" role="tab" type="button" aria-selected="false" data-pillar="1">Confidence triumphs</button>
+          <button class="pillar-tab" role="tab" type="button" aria-selected="false" data-pillar="2">Helpful fit guides</button>
+          <button class="pillar-tab" role="tab" type="button" aria-selected="false" data-pillar="3">Community polls</button>
+        </div>
+
+        <div class="pillar-layout">
+          <div class="pillar-panel">
+            <h3 id="pillarHeadline">Relatable moments that spark instant friend tags</h3>
+            <p id="pillarSummary">Playful, warm storytelling rooted in real everyday tall-girl experiences that make readers laugh out loud and immediately send the post to their best friend.</p>
+            <ul class="hook-list" id="pillarHooks"></ul>
+          </div>
+          <aside class="pillar-aside">
+            <div class="aside-row">
+              <div class="aside-label">Weekly schedule</div>
+              <div class="aside-value" id="pillarSchedule">Tuesday &amp; Friday feed drops</div>
+            </div>
+            <div class="aside-row">
+              <div class="aside-label">Primary formats</div>
+              <div class="aside-value" id="pillarFormat">4:5 editorial photo carousels &amp; 15s Reel scripts</div>
+            </div>
+            <div class="aside-row">
+              <div class="aside-label">Growth objective</div>
+              <div class="aside-value" id="pillarGoal">Shares to Stories, DM forwards &amp; organic reach</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="fit-helper">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Interactive inseam guide your readers will bookmark</h2>
+          <p>A sample of the super-helpful sizing utility content we bring to your community each week.</p>
+        </div>
+
+        <div class="fit-tool-grid">
+          <div class="fit-controls">
+            <label for="heightRange">Select your height</label>
+            <div class="height-readout" id="heightReadout">6'0&quot; (183 cm)</div>
+            <input class="range-slider" id="heightRange" type="range" min="69" max="76" step="1" value="72" />
+
+            <label>Planned footwear</label>
+            <div class="segmented" role="tablist" aria-label="Shoe heel height">
+              <button role="tab" type="button" aria-selected="true" data-heel="0">Sneakers &amp; flats</button>
+              <button role="tab" type="button" aria-selected="false" data-heel="1.5">Block heels</button>
+              <button role="tab" type="button" aria-selected="false" data-heel="2.5">High boots</button>
+            </div>
+          </div>
+
+          <div class="fit-result">
+            <div class="fit-number" id="inseamOutput">35.5&quot; inseam</div>
+            <p class="fit-summary" id="fitSummary">Aim for Extra Long tall cuts so your hem lands cleanly across the top of your sneaker without riding up when seated.</p>
+            <ul class="brand-picks" id="brandPicks"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section" id="calendar">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Ready-to-run 30-day creator calendar</h2>
+          <p>Delivered one week ahead every month with 20 finished graphics, captions, hashtag banks, Facebook prompts, and editable source files.</p>
+        </div>
+
+        <div class="table-scroll">
+        <table class="calendar-table">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Monday (Confidence)</th>
+              <th>Tuesday (Humor)</th>
+              <th>Wednesday (Fit guide)</th>
+              <th>Thursday (Community poll)</th>
+              <th>Saturday (Spotlight)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Week 1</td>
+              <td>Wear the Heels Anyway</td>
+              <td>&ldquo;Full Length.&rdquo; On Whom?</td>
+              <td>60-Second Inseam Formula</td>
+              <td>Shortest &ldquo;full-length&rdquo; try-on?</td>
+              <td>3 jackets with long sleeves</td>
+            </tr>
+            <tr>
+              <td>Week 2</td>
+              <td>Tall Energy Entering the Room</td>
+              <td>The Top-Shelf Superpower</td>
+              <td>Maxi Dress Length Decoder</td>
+              <td>Best basketball comeback?</td>
+              <td>Reader tall-brand picks</td>
+            </tr>
+            <tr>
+              <td>Week 3</td>
+              <td>Stand Tall Posture Reset</td>
+              <td>The Group Photo Crouch</td>
+              <td>Flight Legroom &amp; Desk Guide</td>
+              <td>Stealth Crouch vs. Stand Proud?</td>
+              <td>5-piece tall capsule wardrobe</td>
+            </tr>
+            <tr>
+              <td>Week 4</td>
+              <td>Your Height Is Your Signature</td>
+              <td>Mid-Forearm &ldquo;Oversized&rdquo; Knits</td>
+              <td>Size 10 to 13 Cute Shoe Edit</td>
+              <td>Vote next month&rsquo;s fit topic</td>
+              <td>Monthly community wins</td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>The Tall Edit | Ongoing Instagram &amp; Facebook Content System</span>
+      <span>1080x1350 ready-to-post PNGs, captions, polls &amp; editable sources</span>
+    </div>
+  </footer>
+
+  <script>
+    const POSTS = [
+      {
+        title: '"Full Length." On Whom?',
+        meta: 'Struggles & humor | Best slot: Tuesday 11:00 AM | Format: 1080x1350 (4:5)',
+        goal: 'High friend-tagging & comment velocity',
+        ig: '"Regular length" is just a polite way of saying surprise capris in January.\n\nEvery time a size chart lists a 29-inch inseam as "tall-friendly," a tall girl closes the browser tab at record speed. Tag your tall bestie who has personally been victimized by an exposed ankle breeze!\n\nTell us in the comments: what is the shortest "full-length" pair of jeans you have ever tried on?',
+        fb: 'Let us settle this once and for all: What brand ACTUALLY gets tall-girl inseams right, and which "full-length" jeans betrayed you the hardest? Drop your height plus your favorite denim brand below so we can build a community master list!',
+        tags: '#TallGirlProblems #TallGirlFashion #TallGirlsUnite #LongLegs #TallStyle #TallWomen #TallGirlHumor #36Inseam #TallCommunity'
+      },
+      {
+        title: 'The Top-Shelf Superpower.',
+        meta: 'Everyday wins | Best slot: Thursday 1:00 PM | Format: 1080x1350 (4:5)',
+        goal: 'Warm story sharing & organic Facebook discussion',
+        ig: 'With great height comes great grocery-aisle responsibility.\n\nYou did not sign up for the job, you do not get paid for it, and yet the moment you hear someone sigh near the top shelf of the cereal aisle, your tall-girl instincts kick in automatically.\n\nRaise a hand in the comments if you helped a stranger reach the top shelf this month!',
+        fb: 'Quick roll call: How many times this month have you been recruited as the unofficial grocery store top-shelf assistant? Share your funniest or sweetest stranger interaction below!',
+        tags: '#TallGirlLife #TallGirlSuperpower #TallGirlEnergy #TallWomenCommunity #TallHumor #EverydayTallWins #TallAndProud'
+      },
+      {
+        title: 'Wear the Heels Anyway.',
+        meta: 'Confidence triumphs | Best slot: Sunday 10:00 AM | Format: 1080x1350 (4:5)',
+        goal: 'High bookmark saves & Sunday Story reshares',
+        ig: 'Friendly reminder for the week ahead: you were never meant to shrink to make a room comfortable.\n\nYes, you will be 6\'3" in those block heels. Yes, you will have the best view at every concert, every brunch patio, and every room you walk into. Stand tall and let the heels click louder.\n\nSave this post for the next time you hesitate by the shoe rack!',
+        fb: 'Honest check-in: Did you used to avoid heels, and what was the turning point when you finally said "I am wearing them anyway"? Your story might be the exact nudge another woman here needs today!',
+        tags: '#WearTheHeels #TallGirlConfidence #StandTall #TallAndProud #TallWomanStyle #TallGirlEnergy #SixFootClub #OwnYourHeight'
+      },
+      {
+        title: 'The Group Photo Crouch.',
+        meta: 'Relatable humor | Best slot: Friday 4:00 PM | Format: 1080x1350 (4:5)',
+        goal: 'Weekend tag-a-friend shares & poll replies',
+        ig: 'Tall-girl muscle memory is immediately dropping four inches into a stealth half-squat the second someone says "Everyone squeeze in!"\n\nOur quads have been doing unpaid leg day in the back row since high school. Tag the friends you have done the stealth crouch for and tell us how many inches you usually drop!',
+        fb: 'Be honest: When a group photo happens, are you Team Stealth Crouch, Team Stand Proud in the Back Row, or Team Designated Human Tripod? Vote in the comments below!',
+        tags: '#TallGirlHumor #GroupPhotoStruggles #TallGirlLife #TallFriends #TallGirlRelatable #BackRowVIP #TallCommunity'
+      },
+      {
+        title: 'The 60-Second Inseam Formula.',
+        meta: 'Saveable fit guide | Best slot: Wednesday 12:00 PM | Format: 1080x1350 (4:5)',
+        goal: 'Highest bookmark/save rate & brand discovery',
+        ig: 'Save this before your next online denim order (your ankles will thank you).\n\n1. Lay your best-fitting pants completely flat.\n2. Measure straight from crotch seam to bottom hem.\n3. Match your shoes: exact for flats (33" to 35"), add +1.5" to +2" for block heels.\n\nReliable 34" to 38" tall brands: Abercrombie Extra Long, Alloy Apparel, Long Tall Sally, ASOS Tall & Gap Tall.',
+        fb: 'Bookmark-worthy thread: Let us build the ultimate Tall-Friendly Brand Directory! Comment with your height/inseam, brand name, and the exact item (jeans, maxi dress, blazer sleeves, or shoes) that fits like a dream.',
+        tags: '#TallGirlTips #TallSizingGuide #InseamGuide #TallFashionTips #WhereTallGirlsShop #LongInseamJeans #TallWardrobe'
+      }
+    ];
+
+    const PILLARS = [
+      {
+        headline: 'Relatable moments that spark instant friend tags',
+        summary: 'Playful, warm storytelling rooted in real everyday tall-girl experiences that make readers laugh out loud and immediately send the post to their best friend.',
+        hooks: [
+          '"Full Length." On Whom? (Surprise capris in January)',
+          'The Group Photo Crouch: Unpaid leg day since high school',
+          'Trying on "oversized" sweaters that stop mid-forearm',
+          'Tall girl math: Window seat plus long legs equals aisle stretch'
+        ],
+        schedule: 'Tuesday & Friday feed drops',
+        format: '4:5 editorial photo carousels & 15s Reel scripts',
+        goal: 'Shares to Stories, DM forwards & organic reach'
+      },
+      {
+        headline: 'Golden-hour confidence that owns the room',
+        summary: 'Elevated fashion-magazine affirmations celebrating posture, presence, and wearing heels proudly without apologizing for taking up space.',
+        hooks: [
+          'Wear the Heels Anyway: You were never meant to shrink',
+          'The Top-Shelf Superpower: Unpaid, unofficial, always on duty',
+          'Tall Girl Energy: Built-in VIP view at every concert',
+          'Your height is not a quirk, it is your signature silhouette'
+        ],
+        schedule: 'Monday & Sunday morning boosts',
+        format: 'Vogue-grade street-style photography + bold serif type',
+        goal: 'High save rates & heartfelt community comments'
+      },
+      {
+        headline: 'Super-helpful sizing guides worth bookmarking',
+        summary: 'Practical, clear fit cheat sheets, verified tall-friendly brand lists, and travel or ergonomic hacks that turn casual scrollers into loyal followers.',
+        hooks: [
+          'The 60-Second Inseam Formula (Flats vs. Block Heels)',
+          'Maxi Dress Length Decoder for 5\'9" to 6\'4" frames',
+          'Size 10 to 13 Cute Shoes Under $100 Directory',
+          'Blazer & Coat Sleeve Check: 5 Brands That Actually Reach Your Wrists'
+        ],
+        schedule: 'Wednesday mid-day authority drop',
+        format: 'Clean linen flat-lays + swipeable step-by-step cards',
+        goal: 'Peak bookmarks, profile follows & repeat visits'
+      },
+      {
+        headline: 'Two-way polls that wake up Facebook & IG Stories',
+        summary: 'Low-friction, witty vote-and-tag prompts crafted specifically for Facebook Groups and Instagram Stories to keep daily algorithm engagement high.',
+        hooks: [
+          'Vote: Team Stealth Crouch vs. Team Stand Proud in the Back Row?',
+          'Best lighthearted comeback when a stranger asks "Do you play basketball?"',
+          'Drop your height + the ONE denim brand that never lets you down',
+          'Which tall-girl wardrobe struggle should we solve next Wednesday?'
+        ],
+        schedule: 'Thursday community thread + 2 weekly IG Story polls',
+        format: 'Interactive polls, comment ladders & reader roundups',
+        goal: 'Deep comment threads & vibrant community belonging'
+      }
+    ];
+
+    let activePost = 0;
+    let activePlatform = 'ig';
+    const likedSet = new Set();
+    const savedSet = new Set();
+
+    const track = document.getElementById('igTrack');
+    const dotsWrap = document.getElementById('igDots');
+    const counterEl = document.getElementById('slideCounter');
+    const titleEl = document.getElementById('postTitle');
+    const metaEl = document.getElementById('postMeta');
+    const captionEl = document.getElementById('captionText');
+    const tagsEl = document.getElementById('hashtagLine');
+    const goalEl = document.getElementById('engagementGoal');
+    const likeBtn = document.getElementById('likeBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const thumbBtns = Array.from(document.querySelectorAll('.thumb-btn'));
+
+    POSTS.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'ig-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to post ' + (i + 1));
+      d.addEventListener('click', () => setPost(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function setPost(index) {
+      activePost = (index + POSTS.length) % POSTS.length;
+      track.style.transform = `translateX(-${activePost * 100}%)`;
+      counterEl.textContent = `${activePost + 1} / ${POSTS.length}`;
+      const p = POSTS[activePost];
+      titleEl.textContent = p.title;
+      metaEl.textContent = p.meta;
+      goalEl.innerHTML = `<strong>Primary driver:</strong> ${p.goal}`;
+      renderCaption();
+      Array.from(dotsWrap.children).forEach((el, idx) => el.classList.toggle('active', idx === activePost));
+      thumbBtns.forEach((btn, idx) => btn.classList.toggle('active', idx === activePost));
+      updateReactions();
+    }
+
+    function renderCaption() {
+      const p = POSTS[activePost];
+      captionEl.textContent = activePlatform === 'ig' ? p.ig : p.fb;
+      tagsEl.textContent = activePlatform === 'ig' ? p.tags : 'Recommended placement: Pin inside your Facebook Community Group for 48 hours to spark member replies.';
+      copyBtn.textContent = 'Copy ready-to-post caption';
+    }
+
+    function updateReactions() {
+      const isLiked = likedSet.has(activePost);
+      const isSaved = savedSet.has(activePost);
+      likeBtn.classList.toggle('liked', isLiked);
+      likeBtn.setAttribute('aria-pressed', String(isLiked));
+      likeBtn.querySelector('svg').setAttribute('fill', isLiked ? 'currentColor' : 'none');
+      saveBtn.classList.toggle('saved', isSaved);
+      saveBtn.setAttribute('aria-pressed', String(isSaved));
+      saveBtn.querySelector('svg').setAttribute('fill', isSaved ? 'currentColor' : 'none');
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => setPost(activePost - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => setPost(activePost + 1));
+    thumbBtns.forEach(btn => btn.addEventListener('click', () => setPost(Number(btn.dataset.idx))));
+
+    likeBtn.addEventListener('click', () => {
+      if (likedSet.has(activePost)) likedSet.delete(activePost);
+      else likedSet.add(activePost);
+      updateReactions();
+    });
+
+    saveBtn.addEventListener('click', () => {
+      if (savedSet.has(activePost)) savedSet.delete(activePost);
+      else savedSet.add(activePost);
+      updateReactions();
+    });
+
+    document.querySelectorAll('[data-platform]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        activePlatform = tab.dataset.platform;
+        document.querySelectorAll('[data-platform]').forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+        renderCaption();
+      });
+    });
+
+    copyBtn.addEventListener('click', () => {
+      const p = POSTS[activePost];
+      const payload = activePlatform === 'ig' ? `${p.ig}\n\n${p.tags}` : p.fb;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).catch(() => {});
+      }
+      copyBtn.textContent = 'Copied to clipboard';
+      setTimeout(() => { copyBtn.textContent = 'Copy ready-to-post caption'; }, 1800);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') setPost(activePost + 1);
+      if (e.key === 'ArrowLeft') setPost(activePost - 1);
+    });
+
+    /* Pillars tab logic */
+    const pillarTabs = Array.from(document.querySelectorAll('.pillar-tab'));
+    function setPillar(idx) {
+      const d = PILLARS[idx];
+      document.getElementById('pillarHeadline').textContent = d.headline;
+      document.getElementById('pillarSummary').textContent = d.summary;
+      document.getElementById('pillarSchedule').textContent = d.schedule;
+      document.getElementById('pillarFormat').textContent = d.format;
+      document.getElementById('pillarGoal').textContent = d.goal;
+      const ul = document.getElementById('pillarHooks');
+      ul.innerHTML = d.hooks.map(h => `<li>${h}</li>`).join('');
+      pillarTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+    }
+    pillarTabs.forEach(t => t.addEventListener('click', () => setPillar(Number(t.dataset.pillar))));
+
+    /* Tall Inseam Quick Helper */
+    let heelAdd = 0;
+    const heightRange = document.getElementById('heightRange');
+    const heightReadout = document.getElementById('heightReadout');
+    const inseamOutput = document.getElementById('inseamOutput');
+    const fitSummary = document.getElementById('fitSummary');
+    const brandPicks = document.getElementById('brandPicks');
+    const heelTabs = Array.from(document.querySelectorAll('[data-heel]'));
+
+    function updateInseam() {
+      const inches = Number(heightRange.value);
+      const ft = Math.floor(inches / 12);
+      const rem = inches % 12;
+      const cm = Math.round(inches * 2.54);
+      heightReadout.textContent = `${ft}'${rem}" (${cm} cm)`;
+
+      const baseInseam = 32.5 + (inches - 69) * 0.75;
+      const rec = Math.round((baseInseam + heelAdd) * 2) / 2;
+      inseamOutput.textContent = `${rec}" recommended inseam`;
+
+      if (rec <= 34.5) {
+        fitSummary.textContent = 'Standard "Tall" and "Long" collections will give you a crisp full break without awkward ankle gaps.';
+        brandPicks.innerHTML = '<li>Gap Tall &amp; Banana Republic Tall (34" to 35")</li><li>Abercrombie Curve Love Long (34")</li><li>Madewell Tall &amp; ASOS Tall (34" to 35")</li>';
+      } else if (rec <= 36.5) {
+        fitSummary.textContent = 'Look specifically for Extra Long or dedicated tall labels so your jeans keep full length even with heels.';
+        brandPicks.innerHTML = '<li>Abercrombie Curve Love Extra Long (35.5")</li><li>Alloy Apparel Tall Denim (35" to 37")</li><li>American Tall Women (35" to 37")</li>';
+      } else {
+        fitSummary.textContent = 'Shop specialist extra-tall denim lines engineered for 37"+ legs with proportional knee placement.';
+        brandPicks.innerHTML = '<li>Long Tall Sally (up to 38" inseams)</li><li>Alloy Apparel Extra Tall (37")</li><li>TallMoi &amp; American Tall (37" custom cuts)</li>';
+      }
+    }
+
+    heightRange.addEventListener('input', updateInseam);
+    heelTabs.forEach(t => t.addEventListener('click', () => {
+      heelAdd = Number(t.dataset.heel);
+      heelTabs.forEach(x => x.setAttribute('aria-selected', String(x === t)));
+      updateInseam();
+    }));
+
+    /* Sticky header scroll separation */
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    }, { passive: true });
+
+    setPost(0);
+    setPillar(0);
+    updateInseam();
+  </script>
+</body>
+</html>
